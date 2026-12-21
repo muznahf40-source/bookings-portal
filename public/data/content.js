@@ -152,8 +152,9 @@ window.MUSES = {
     ]
   },
 
-  /* ---- Slot rules: the demo calendar is generated in the browser from these.
-     Nothing here is real availability. Connect a booking tool to replace it. */
+  /* ---- Slot rules. Every day Tuesday to Saturday shows open, 10 to 6. A booking here is a
+     request: you call them and confirm it, so nothing is pre-booked. To close a day (a holiday,
+     a day you are already booked), add it to closedDates as 'YYYY-MM-DD'. */
   slotRules: {
     daysAhead: 400,                      // "a year plus in advance" (row 41)
     openDays: [2, 3, 4, 5, 6],          // 0 = Sunday. Tuesday to Saturday.
@@ -162,7 +163,8 @@ window.MUSES = {
     stepMinutes: 30,
     gapAfter: 120,                       // after a booked slot, the next two hours stay free (row 42)
     earlyStarts: ['05:00', '05:30', '06:00', '06:30'],   // on-site only, adds the early morning fee
-    takenPercent: 38,                    // roughly how many slots look taken
+    takenPercent: 0,                     // nothing is shown as pre-booked
+    closedDates: [],                     // e.g. ['2026-12-25', '2027-01-02']
     seed: 'muses'
   },
 

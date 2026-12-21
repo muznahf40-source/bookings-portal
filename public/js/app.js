@@ -366,14 +366,14 @@
     var dow = d.getDay();
     if ((r.openDays || []).indexOf(dow) < 0) return { open: false, why: 'closed' };
     if (svc && svc.weekdaysOnly && (dow === 0 || dow === 6)) return { open: false, why: 'weekdays only' };
-    if (hash(r.seed + '|full|' + dateStr) % 11 === 0) return { open: false, why: 'fully booked' };
+    if ((r.closedDates || []).indexOf(dateStr) > -1) return { open: false, why: 'closed' };
     var free = slotsFor(dateStr, st).filter(function (s) { return !s.taken; }).length;
     return free ? { open: true, free: free } : { open: false, why: 'fully booked' };
   }
   function slotsFor(dateStr, st) {
     var r = rules(), out = [], need = totalMinutes(st) || 60;
     var sat = fromIso(dateStr).getDay() === 6;
-    var pct = (r.takenPercent || 35) + (sat ? 18 : 0);
+    var pct = (typeof r.takenPercent === 'number' ? r.takenPercent : 0) + (sat && r.takenPercent ? 18 : 0);
     function booked(t) { return hash(r.seed + '|' + dateStr + '|' + t) % 100 < pct; }
     if (st.where === 'onsite') (r.earlyStarts || []).forEach(function (t) { out.push({ time: t, early: true, taken: booked(t) }); });
     for (var m = mins(r.open); m + need <= mins(r.close); m += r.stepMinutes) { var t = hhmm(m); out.push({ time: t, early: false, taken: booked(t) }); }
@@ -443,15 +443,23 @@
         return;
       }
       if (!items.length) return;
-      html += '<fieldset class="pick-group"><legend>' + esc(g.name) + '</legend>';
+      html += '<fieldset class="pick-group"><legend>' + esc(g.id === 'hair' ? 'Hair only' : g.name) + '</legend>';
       items.forEach(function (s) {
         var price = s.studio === 0 ? 'Free' : (s.onsite || s.groupSizes ? 'from ' : '') + money(s.studio);
         html += '<label class="pick"><input type="radio" name="bk-service" value="' + s.id + '"' + (B.serviceId === s.id ? ' checked' : '') + ' data-fk="svc-' + s.id + '">' +
           '<span class="pick-box"><span class="pick-name">' + esc(s.name) + '</span><span class="pick-meta">' + duration(s.minutes) + (s.groupSizes ? ', 2 to 4 people' : '') + '</span><span class="pick-price price">' + price + '</span></span></label>';
       });
       html += '</fieldset>';
+      if (g.id === 'makeup' && addonApplies('add-hair', service(B.serviceId))) html += '<fieldset class="pick-group"><legend>Add hair to your makeup</legend>' + hairPickHtml() + '</fieldset>';
     });
     return html + '<p class="step-note">Planning a wedding or a group? <a href="index.html#weddings" data-close-nav>Start with the bridal estimator</a> so you see a total first.</p>';
+  }
+
+  function hairPickHtml() {
+    var html = '<p class="pick-sub">Pick a hair style and it joins this booking. ' + esc(addonFor('add-hair').detail) + '.</p><div class="pick-row">';
+    html += '<label class="pick"><input type="radio" name="bk-hair" value=""' + (!B.hair ? ' checked' : '') + ' data-fk="hair-none"><span class="pick-box"><span class="pick-name">No hair</span></span></label>';
+    addonFor('add-hair').styles.forEach(function (id) { var h = service(id); html += '<label class="pick"><input type="radio" name="bk-hair" value="' + id + '"' + (B.hair === id ? ' checked' : '') + ' data-fk="hair-' + id + '"><span class="pick-box"><span class="pick-name">' + esc(h.name) + '</span><span class="pick-meta">+' + h.minutes + ' min</span><span class="pick-price price">+' + money(h.studio) + '</span></span></label>'; });
+    return html + '</div>';
   }
 
   function stepWhereHtml() {
@@ -541,7 +549,7 @@
     return html + '</div>';
   }
   function stepWhenHtml() {
-    return '<div class="when"' + concept('Demo availability, generated in the browser from slotRules in data/content.js') + '>' + calendarHtml() + timesHtml() + '</div>';
+    return '<div class="when">' + calendarHtml() + timesHtml() + '</div>';
   }
 
   function field(name, label, type, value, extra) {
@@ -1080,9 +1088,8 @@
     var held = '';
     function showDate() {
       if (held === W.date) return;
-      var e = estimate(), taken = hash(rules().seed + '|wed|' + W.date) % 4 === 0;
-      if (taken) res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' is already booked.</strong> Send the inquiry anyway and I will tell you if anything opens up.</p>';
-      else res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' looks open.</strong> Hold it for ' + w.dateHoldDays + ' days while you decide.</p>' +
+      var e = estimate();
+      res.innerHTML = '<p><strong>' + esc(longDateY(W.date)) + '.</strong> Hold it for ' + w.dateHoldDays + ' days while you decide, and I will confirm it when I call.</p>' +
           '<button type="button" class="btn btn-ink btn-block" data-hold>Ask me to hold this date</button><p class="est-fine">' + money(w.dateHold) + ' keeps it for ' + w.dateHoldDays + ' days, paid by Zelle once we have talked. It counts toward your 50% retainer.</p>';
     }
     function checkDate() {
