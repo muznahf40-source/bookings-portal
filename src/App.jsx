@@ -866,6 +866,38 @@ function gcalLink(b) {
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}&details=${details}`;
 }
 
+function downloadIcs(b) {
+  if (!b.date) return;
+  const start = new Date(`${b.date}T${b.time || '12:00'}:00`);
+  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const fmt = (d) =>
+    d.getFullYear().toString().padStart(4, '0') +
+    String(d.getMonth() + 1).padStart(2, '0') +
+    String(d.getDate()).padStart(2, '0') + 'T' +
+    String(d.getHours()).padStart(2, '0') +
+    String(d.getMinutes()).padStart(2, '0') + '00';
+  const esc = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Muses by Muz//Bookings//EN', 'BEGIN:VEVENT',
+    `UID:${b.id || Date.now()}@musesbymuz.us`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+    `SUMMARY:${esc(`${b.name}${b.service ? ' - ' + b.service : ''}`)}`,
+    `LOCATION:${esc(b.location)}`,
+    `DESCRIPTION:${esc(b.notes)}`,
+    'END:VEVENT', 'END:VCALENDAR',
+  ];
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${(b.name || 'booking').replace(/[^a-z0-9]+/gi, '-')}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function formatDatePretty(dateStr) {
   if (!dateStr) return '';
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -1790,8 +1822,13 @@ function AdminView({ onSignOut }) {
                       )}
                       {b.date && (
                         <a className="mbt-iconbtn" href={gcalLink(b)} target="_blank" rel="noopener noreferrer">
-                          <CalendarPlus size={12} /> Add to Calendar
+                          <CalendarPlus size={12} /> Google Calendar
                         </a>
+                      )}
+                      {b.date && (
+                        <button className="mbt-iconbtn" onClick={() => downloadIcs(b)}>
+                          <CalendarPlus size={12} /> Apple Calendar
+                        </button>
                       )}
                       <button className="mbt-iconbtn" onClick={() => sendContractForBooking(b)}>
                         <FileDown size={12} /> Send Contract
@@ -2666,7 +2703,6 @@ function HomePage() {
       <nav className="mbt-rhode-nav">
         <a href="#about" className="mbt-rhode-navlink">About</a>
         <a href="#portfolio" className="mbt-rhode-navlink">Portfolio</a>
-        {masterclassActive && <a href="#masterclass" className="mbt-rhode-navlink">Masterclass</a>}
         <div className="mbt-rhode-wordmark">Muses by Muz</div>
         <a href="#pricing" className="mbt-rhode-navlink">Pricing</a>
         <a href="/?inquire=1" className="mbt-rhode-navcta">Book Now</a>
@@ -2691,26 +2727,6 @@ function HomePage() {
           <a href="/?inquire=1" className="mbt-rhode-hero-cta">Book Now</a>
         </div>
       </header>
-
-      {!loading && masterclassActive && masterclassTitle && (
-        <section id="masterclass" className="mbt-rhode-masterclass">
-          {masterclassImage && (
-            <div className="mbt-rhode-masterclass-photo">
-              <img src={masterclassImage} alt={masterclassTitle} />
-            </div>
-          )}
-          <div className="mbt-rhode-masterclass-copy">
-            <div className="mbt-rhode-eyebrow">Upcoming Masterclass</div>
-            <div className="mbt-rhode-masterclass-title">{masterclassTitle}</div>
-            <div className="mbt-rhode-masterclass-details">
-              {masterclassDetails.split('\n').filter(Boolean).map((line, i) => <div key={i}>{line}</div>)}
-            </div>
-            <a href={masterclassLink} target="_blank" rel="noopener noreferrer" className="mbt-rhode-hero-cta mbt-rhode-masterclass-cta">
-              <Ticket size={15} style={{ marginRight: 7, verticalAlign: -2 }} />Get Tickets
-            </a>
-          </div>
-        </section>
-      )}
 
       {!loading && (about || aboutImage) && (
         <section id="about" className="mbt-rhode-about">
