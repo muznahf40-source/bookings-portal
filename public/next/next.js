@@ -447,6 +447,12 @@
     if (!$('dialog[open]') && hasGuide() && store.get('muses.guide') !== '1') gotGuide();
   }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden'] });
 
+  // the pop-up: the same sign-up, offered once, a few seconds in. It never comes back after it has been shown, or once they have the guide.
+  setTimeout(function () {
+    if (hasGuide() || store.get('muses.popup') === '1' || $('dialog[open]') || !Muses.openSignup) return;
+    store.set('muses.popup', '1'); Muses.openSignup('guide', {});
+  }, 9000);
+
   /* ---------- 5. Small things ---------- */
   doc.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-quote],a[href^="#"],a[href$="index.html#weddings"]') : null; if (!t) return;

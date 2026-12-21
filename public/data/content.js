@@ -30,7 +30,8 @@ window.MUSES = {
     bio: 'Hey, I’m Muznah! Soft glam is my thing — I’m all about that natural, lit-from-within look that photographs beautifully and still feels like you. I’ve done everything from bridal parties to quinceañeras to everyday glam, and no matter the occasion, my goal is the same: make you feel confident and put-together without looking “made up.” If you love a soft, glowy face and effortless finish, we’re going to get along great.',
     studioNote: 'My studio is in the Medical Center, Houston.',
     retainerNote: 'A 50% retainer is required to confirm every booking. It comes off your total.',
-    payment: 'I take Zelle or cash, after we have talked.',
+    payment: 'I take Zelle, after we have talked.',
+    guideUrl: '',     // the free guide: put the PDF in public/guides/ and set this to '/guides/soft-glam-guide.pdf'; the sign-up then shows a download button straight away
     // Her words (A9, A5, A12), spelling cleaned only.
     value: 'I don’t believe in copying other artists’ work.',
     knownFor: 'Makeup that makes you look like your most authentic self. Very skin-like makeup!',
@@ -72,7 +73,7 @@ window.MUSES = {
       blurb: 'We build your wedding-day look together before the day, at my studio or your place. Not required, but I recommend it.' },
     { id: 'bridal-call', name: '15-minute bridal call', group: 'bridal', viaBridal: true, minutes: 15, studio: 0, onsite: null, retainer: null, track: 'slot', photo: 'look-14.jpg', remote: true,
       blurb: 'A free phone or video call about your date, your events and your party.' },
-    { id: 'bridal-day', name: 'Bridal day-of', group: 'bridal', from: 400, track: 'inquiry', photo: 'look-01.jpg',
+    { id: 'bridal-day', name: 'Bridal day-of', group: 'bridal', from: 350, track: 'inquiry', photo: 'look-01.jpg',
       blurb: 'Your makeup on the day, and your party if you like. Start with the estimate.' },
 
     { id: 'lesson', name: 'One-on-one makeup lesson', group: 'learn', minutes: 120, studio: 250, onsite: 250, retainer: '50%', track: 'slot', photo: 'class-brushes.jpg',
@@ -123,14 +124,14 @@ window.MUSES = {
     { id: 3, name: 'Zone 3', fee: 80, areas: ['The Woodlands', 'Cypress', 'League City', 'Richmond', 'Galveston'] }
   ],
 
-  /* Wedding and group rates (rows 13-33, round 2 2026-12-09). Flat rate per person. The bride's makeup is $400 and
+  /* Wedding and group rates (rows 13-33, round 2 2026-12-09). Flat rate per person. The bride's makeup is $350 and
      her hair from $175 (hair depends on the style); makeup and hair together take 5% off (comboOff above).
      Another person: $300 for hair and makeup, $200 makeup, hair from $75.
      Her two set prices stay exactly as written: the bride and three people, hair and makeup, $1000; two people
      (no bride), makeup, $350. Any other size: per-person rates (no group discount, by Sameer 2026-12-09), 5% off for 2 events.
      South Asian multi-day: $200 an event when booked for three events. */
   wedding: {
-    bride:  { makeup: 400, hair: 175 },
+    bride:  { makeup: 350, hair: 175 },
     person: { both: 300, makeup: 200, hair: 75 },
     personFrom: { hair: true },     // hair depends on the style: the estimate shows "from"
     packages: {
@@ -244,13 +245,13 @@ window.MUSES = {
     { title: 'Early mornings', text: 'Any start before 7am adds $25.' },
     { title: 'Makeup and hair', text: 'Book makeup and hair together and you get 5% off the two.' },
     { title: 'Groups', text: 'A flat rate per person, and 5% off when you book me for 2 events. Group makeup classes are for 2 to 4 people, at my studio. If you want me to travel, ask for a quote: travel is extra.' },
-    { title: 'Paying', text: 'I take Zelle or cash. Nothing is paid on this site: you send me your request, we talk, then I take the retainer.' }
+    { title: 'Paying', text: 'I take Zelle. Nothing is paid on this site: you send me your request, we talk, then I take the retainer.' }
   ],
 
   faq: [
     { q: 'How do I book you?', a: 'Pick a service, a day and a time, and add your details. That sends me a message, and I take payment after we have talked. Weddings and groups can start with the estimator so you see a total first.' },
     { q: 'Do you come to me?', a: 'Yes. I travel across Greater Houston in three zones. You can also come to my studio, which costs a little less.' },
-    { q: 'How do I pay?', a: 'Zelle or cash. A 50% retainer is required to confirm your booking. Once we have talked, I tell you how to send it. My studio is in the Medical Center.' },
+    { q: 'How do I pay?', a: 'Zelle. A 50% retainer is required to confirm your booking. Once we have talked, I tell you how to send it. My studio is in the Medical Center.' },
     { q: 'How should I arrive?', a: 'Clean, moisturized skin with no makeup. For hair, come with clean, fully dry hair unless I tell you otherwise.' },
     { q: 'Are lashes included?', a: 'Strip or cluster lashes are included with event glam and bridal. Add them to soft glam any time, just tell me in the notes.' },
     { q: 'Do you do South Asian bridal?', a: 'Yes, and I love it. Mehndi, nikkah, shaadi and walima looks can each get their own plan. The bridal call is the best place to start.' },

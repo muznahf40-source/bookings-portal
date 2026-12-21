@@ -247,7 +247,7 @@
       return '<div class="w-shadecard p-one" id="' + id + '"><div class="head"><h3 class="w-h3">' + esc(s.name) + '</h3><p class="w-note">' + hours(s.minutes) + (s.onsite ? ', my studio or yours' : ', at my studio') + '</p></div>' +
         '<p>' + esc(s.blurb) + '</p>' +
         '<p class="w-fine">' + (pts ? '<span' + concept('Draft outline of the session. Correct to how you teach') + '>' + pts + '.</span> ' : '') +
-          '<span>' + fromLine(s) + '. A 50% retainer holds the time, paid by Zelle or cash after we talk.</span>' +
+          '<span>' + fromLine(s) + '. A 50% retainer holds the time, paid by Zelle after we talk.</span>' +
           (ci ? ' <span>Bought ' + esc(ci.name) + '? Its ' + money(ci.amount) + ' comes off.</span>' : '') + '</p>' +
         '<div class="p-acts"><button type="button" class="w-btn" data-book="' + id + '">Book this</button>' + quoteLink(id) + '</div></div>';
     }).join('');
@@ -356,7 +356,7 @@
             '<ol class="w-steps">' + touch + '</ol></div></details>' +
           '<details class="w-fold" name="today" id="guide"><summary>My free basics guide</summary><div class="p-fold-in"><p>The handful of steps I teach everyone first. Tell me what you are here for and I will send the right next step with it.</p>' +
             '<div data-render="signup" data-kind="guide"></div></div></details>' +
-          '<details class="w-fold" name="today" id="book-me"><summary>Book me for your day</summary><div class="p-fold-in"><p>Pick a time now, while you still remember how today felt. It sends me a request; you pay after we talk, by Zelle or cash.</p>' +
+          '<details class="w-fold" name="today" id="book-me"><summary>Book me for your day</summary><div class="p-fold-in"><p>Pick a time now, while you still remember how today felt. It sends me a request; you pay after we talk, by Zelle.</p>' +
             '<ul class="w-rows">' + book + '</ul>' +
             '<p class="w-fine p-today-wed">Getting married, or bringing a group? ' + (typeof Mu.openQuote === 'function' ? '<button type="button" class="linkbtn" data-quote="group">See your total before you send a message.</button>' : '<a href="index.html#weddings">See your total before you send a message.</a>') +
               ' <button type="button" class="linkbtn" data-book>See every service and time</button></p></div></details>' +

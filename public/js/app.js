@@ -576,8 +576,8 @@
   function stepDoneHtml() {
     var svc = service(B.serviceId), dq = quote(B);
     return '<div class="done"><div class="done-photo ph"><img src="' + PHOTOS + esc(svc.photo) + '" alt=""></div><p class="done-when">' + esc(svc.name) + '<br>' + esc(longDate(B.date)) + ' at ' + time12(B.time) + '</p>' +
-      '<p>I will message you at ' + esc(B.email) + ' to confirm. ' + (svc.remote ? 'The call link comes with my confirmation.' : B.where === 'onsite' ? 'My arrival time comes with my confirmation.' : 'The studio is in the Medical Center.') + '</p>' +
-      (dq.total && svc.retainer === '50%' ? '<p>A 50% retainer (' + money(dq.retainer) + ') is required to confirm your booking. ' + esc(M.brand.payment || '') + '</p>' : '') +
+      '<p>Your request is with me. I will call you at ' + esc(B.phone) + ' to talk it through and confirm. ' + (svc.remote ? 'The call link comes with my confirmation.' : B.where === 'onsite' ? 'My arrival time comes with my confirmation.' : 'The studio is in the Medical Center.') + '</p>' +
+      (dq.total && svc.retainer === '50%' ? '<p>A 50% retainer (' + money(dq.retainer) + ') confirms your booking. ' + esc(M.brand.payment || '') + '</p>' : '') +
       '<div class="done-actions"><button type="button" class="btn btn-ink" data-ics data-fk="ics">Add to calendar</button>' +
       '<button type="button" class="btn btn-ghost" data-signup>Get my free basics guide</button></div></div>';
   }
@@ -630,7 +630,7 @@
     var svc = service(B.serviceId), q = quote(B);
     return { service: svc.id, serviceName: svc.name, where: B.where, zone: B.where === 'onsite' ? B.zone : null, date: B.date, time: B.time, minutes: q.minutes,
       addons: { bodyGlow: !!(B.bodyGlow && addonApplies('body-glow', svc)), hair: B.hair && addonApplies('add-hair', svc) ? B.hair : null, earlyMorning: mins(B.time) < 420 },
-      lines: q.lines, total: q.total, retainer: q.retainer, balance: q.balance, request: true, payment: 'after talking: Zelle or cash',
+      lines: q.lines, total: q.total, retainer: q.retainer, balance: q.balance, request: true, payment: 'after talking: Zelle',
       client: { name: B.name, email: B.email, phone: B.phone, address: B.address, notes: B.notes } };
   }
   function downloadIcs() {
@@ -725,7 +725,7 @@
     d.innerHTML = '<div class="panel s-paper">' + closeBtn('Close checkout') +
       '<div class="co-top">' + coverHtml(p, 'cover-sm') + '<div><h2 class="panel-title" tabindex="-1">' + esc(p.name) + '</h2>' + (p.sub ? '<p class="co-sub">' + esc(p.sub) + '</p>' : '') +
       '<p class="co-price price"' + concept('Placeholder price') + '>' + money(p.price) + '</p></div></div>' +
-      '<form class="co-form" novalidate><div class="field"><label for="co-email">Email for your download</label><input id="co-email" name="email" type="email" autocomplete="email" required><p class="field-err" hidden>Enter an email like name@example.com.</p></div>' +
+      '<form class="co-form" novalidate><div class="field"><label for="co-email">Email for your download</label><input id="co-email" name="email" type="email" autocomplete="email" placeholder="Email address" required><p class="field-err" hidden>Enter an email like name@example.com.</p></div>' +
       '<button type="submit" class="btn btn-ink btn-block">Buy for ' + money(p.price) + '</button></form>' +
       '<div class="co-done" hidden><p class="co-hook"' + concept('Checkout hook: your Stripe, Square or Gumroad payment link opens here') + '>This is where your checkout link opens. In this concept nothing is charged and nothing is sent.</p>' +
       '<button type="button" class="btn btn-ghost" data-close>Close</button></div></div>';
@@ -758,8 +758,8 @@
     var sorts = SORTS.map(function (s, i) { return '<label class="chip"><input type="radio" name="sort" value="' + s.id + '"' + (i === 0 ? ' checked' : '') + '><span>' + s.label + '</span></label>'; });
     mount.innerHTML = '<form class="signup" novalidate>' +
       '<fieldset class="chips"><legend>' + 'What brings you here?' + '</legend>' + sorts.join('') + '</fieldset>' +
-      '<div class="signup-row"><div class="field"><label for="' + id + 'n">First name</label><input id="' + id + 'n" name="name" type="text" autocomplete="given-name"></div>' +
-      '<div class="field"><label for="' + id + 'e">Email</label><input id="' + id + 'e" name="email" type="email" autocomplete="email" required><p class="field-err" id="' + id + 'x" hidden>Enter an email like name@example.com.</p></div>' +
+      '<div class="signup-row"><div class="field"><label for="' + id + 'n">First name</label><input id="' + id + 'n" name="name" type="text" autocomplete="given-name" placeholder="First name"></div>' +
+      '<div class="field"><label for="' + id + 'e">Email</label><input id="' + id + 'e" name="email" type="email" autocomplete="email" placeholder="Email address" required><p class="field-err" id="' + id + 'x" hidden>Enter an email like name@example.com.</p></div>' +
       '<button type="submit" class="btn btn-ink">Send me the guide</button></div>' +
       '<p class="signup-fine"' + concept('Draft wording. Match it to what your email tool actually sends') + '>One email with the guide, then my occasional notes. Unsubscribe any time.</p></form>' +
       '<div class="signup-done" hidden tabindex="-1"></div>';
@@ -775,17 +775,20 @@
         var next = { book: '<button type="button" class="btn btn-book" data-book>Book a slot</button>',
           learn: '<a class="btn btn-ghost" href="product-soft-glam-101.html">See Soft Glam 101, ' + money((product('soft-glam-101') || {}).price) + '</a>',
           artist: '<a class="btn btn-ghost" href="learn.html">See what I teach artists</a>' }[sort];
-        done.innerHTML = '<p class="signup-done-h">Your guide is on its way.</p><p' + concept('Newsletter hook: connect your email tool so the guide is actually sent') + '>Check your inbox in a few minutes. While you are here:</p>' + next;
+        var gu = M.brand && M.brand.guideUrl ? '<a class="btn btn-ink" href="' + esc(M.brand.guideUrl) + '" download target="_blank" rel="noopener">Download the guide (PDF)</a>' : '';
+        done.innerHTML = gu + '<p class="signup-done-h">' + (gu ? 'Here is your guide.' : 'Thank you. Your guide is on its way.') + '</p><p' + concept('Newsletter hook: connect your email tool so the guide is actually sent') + '>Check your inbox in a few minutes. While you are here:</p>' + next;
         form.hidden = true; done.hidden = false; done.focus();
       });
     });
   }
   function openSignup(kind, opts) {
     var d = getDialog('dlg-signup', 'dlg-small', 'Sign up');
-    d.innerHTML = '<div class="panel s-paper">' + closeBtn('Close') +
-      '<h2 class="panel-title" tabindex="-1">Get my free basics guide</h2>' +
-      '<p class="panel-lede">The handful of steps I teach everyone first. Tell me what you are here for and I will send the right next step with it.</p>' +
-      '<div class="signup-mount"></div></div>';
+    d.innerHTML = '<div class="panel s-paper panel-split">' + closeBtn('Close') +
+      '<figure class="split-photo"><img src="assets/photos/web/solo-brush-cheek.jpg" alt="Muznah holding a brush to her cheek" width="900" height="1125"></figure>' +
+      '<div class="split-body">' +
+      '<h2 class="panel-title" tabindex="-1">Get the free soft glam guide</h2>' +
+      '<p class="panel-lede">The handful of steps I teach everyone first: skin, base, eyes and a finish that lasts through photos. One email with the guide, then my occasional notes.</p>' +
+      '<div class="signup-mount"></div></div></div>';
     buildSignup($('.signup-mount', d), 'guide');
     showDialog(d, opts && opts.opener);
     $('.panel-title', d).focus();
@@ -992,7 +995,7 @@
     }
     var sub = lines.reduce(function (s, l) { return s + l.amount; }, 0);
     if (people) {
-      var z = byId(M.zones, W.zone); if (z.fee) { lines.push({ label: 'Travel, ' + z.name.toLowerCase(), amount: z.fee }); sub += z.fee; }
+      var z = byId(M.zones, W.zone); if (z && z.fee) { lines.push({ label: 'Travel, ' + z.name.toLowerCase(), amount: z.fee }); sub += z.fee; }
       if (W.early) { lines.push({ label: 'Starting before ' + time12(w.earlyBefore), amount: w.earlyFee }); sub += w.earlyFee; }
       if (W.events === 2) {
         lines.push({ label: 'Second event, the same again', amount: sub });
@@ -1031,7 +1034,7 @@
       '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">2</span>Who else, and what are they having?</legend>' +
         '<div class="steppers">' + stepper('both', 'Hair and makeup') + stepper('makeup', 'Makeup only') + stepper('hair', 'Hair only') + '</div>' +
         '<p class="est-hint">Most parties just set the first row.</p></fieldset>' +
-      '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">3</span>Where are you getting ready?</legend><div class="chips chips-stack">' + seg('zone', M.zones.map(function (z) { return [z.id, esc(z.areas.join(', ')) + (z.fee ? ' <em>+' + money(z.fee) + '</em>' : '')]; }), W.zone) + '</div></fieldset>' +
+      '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">3</span>Where are you getting ready?</legend><div class="chips chips-stack">' + seg('zone', [[0, 'At my studio, Medical Center <em>No travel fee</em>']].concat(M.zones.map(function (z) { return [z.id, esc(z.areas.join(', ')) + (z.fee ? ' <em>+' + money(z.fee) + '</em>' : '')]; })), W.zone) + '</div></fieldset>' +
       '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">4</span>An early start, or two events?</legend><label class="check"><input type="checkbox" name="early"' + (W.early ? ' checked' : '') + '><span>Starting before ' + time12(w.earlyBefore) + ' <em>+' + money(w.earlyFee) + '</em></span></label>' +
         '<label class="check"><input type="checkbox" name="events2"' + (W.events === 2 ? ' checked' : '') + '><span>Two events <em>' + Math.round(w.twoEventsOff * 100) + '% off</em></span></label></fieldset>' +
       '<p class="est-running s-paper" aria-hidden="true"><span>Estimate so far</span><strong class="price" data-est-mini></strong></p>' +
@@ -1071,7 +1074,7 @@
       var e = estimate(), taken = hash(rules().seed + '|wed|' + W.date) % 4 === 0;
       if (taken) res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' is already booked.</strong> Send the inquiry anyway and I will tell you if anything opens up.</p>';
       else res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' looks open.</strong> Hold it for ' + w.dateHoldDays + ' days while you decide.</p>' +
-          '<button type="button" class="btn btn-ink btn-block" data-hold>Ask me to hold this date</button><p class="est-fine">' + money(w.dateHold) + ' keeps it for ' + w.dateHoldDays + ' days, paid by Zelle or cash once we have talked.</p>';
+          '<button type="button" class="btn btn-ink btn-block" data-hold>Ask me to hold this date</button><p class="est-fine">' + money(w.dateHold) + ' keeps it for ' + w.dateHoldDays + ' days, paid by Zelle once we have talked.</p>';
     }
     function checkDate() {
       W.date = dateIn.value; held = '';
@@ -1099,7 +1102,7 @@
     var e = estimate(), parts = [];
     if (W.bride) parts.push('bride ' + svcWord(W.brideSvc));
     SVC_KEYS.forEach(function (k) { if (W.n[k]) parts.push(W.n[k] + ' ' + svcWord(k)); });
-    box.textContent = (parts.length ? parts.join(', ') : 'No one added yet') + '. ' + (W.early ? 'starting before ' + time12(M.wedding.earlyBefore) + ', ' : '') + (W.events === 2 ? 'two events, ' : '') + byId(M.zones, W.zone).name.toLowerCase() + '. Estimate ' + (e.from ? 'from ' : '') + (e.total ? money(e.total) : '$0') + '.';
+    box.textContent = (parts.length ? parts.join(', ') : 'No one added yet') + '. ' + (W.early ? 'starting before ' + time12(M.wedding.earlyBefore) + ', ' : '') + (W.events === 2 ? 'two events, ' : '') + (W.zone ? byId(M.zones, W.zone).name.toLowerCase() : 'at the studio') + '. Estimate ' + (e.from ? 'from ' : '') + (e.total ? money(e.total) : '$0') + '.';
     box.textContent = box.textContent.charAt(0).toUpperCase() + box.textContent.slice(1);
     var d = $('#inq-date'); if (d && W.date && !d.value) d.value = W.date;
   }
@@ -1110,7 +1113,8 @@
       '<div class="field"><label for="inq-type">What is this for?</label><select id="inq-type" name="type"><option value="wedding">A wedding</option><option value="group">A group or event</option><option value="editorial">Editorial or brand work</option><option value="hair-lesson">A hair lesson</option></select></div>' +
       '<div class="field"><label for="inq-date">Date, if you have one</label><input id="inq-date" name="date" type="date"></div>' +
       '<div class="field"><label for="inq-name">Your name</label><input id="inq-name" name="name" type="text" autocomplete="name" required><p class="field-err" hidden>Add your name.</p></div>' +
-      '<div class="field"><label for="inq-email">Email</label><input id="inq-email" name="email" type="email" autocomplete="email" required><p class="field-err" hidden>Enter an email like name@example.com.</p></div>' +
+      '<div class="field"><label for="inq-email">Email</label><input id="inq-email" name="email" type="email" autocomplete="email" placeholder="Email address" required><p class="field-err" hidden>Enter an email like name@example.com.</p></div>' +
+      '<div class="field"><label for="inq-phone">Mobile number</label><input id="inq-phone" name="phone" type="tel" autocomplete="tel" required><p class="field-err" hidden>Enter a 10-digit mobile number so I can call you.</p></div>' +
       '<div class="field field-full"><label for="inq-notes">Tell me about the day: events, venue, anything on your mind</label><textarea id="inq-notes" name="notes" rows="3"></textarea></div></div>' +
       '<button type="submit" class="btn btn-ink">Send inquiry</button></form>' +
       '<div class="inq-done" hidden tabindex="-1"></div>';
@@ -1118,14 +1122,14 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var okAll = true, firstBad = null;
-      [['name', function (v) { return v.length > 0; }], ['email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }]].forEach(function (c) {
+      [['name', function (v) { return v.length > 0; }], ['phone', function (v) { return v.replace(/\D/g, '').length >= 10; }], ['email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }]].forEach(function (c) {
         var f = form.elements[c[0]], ok = c[1](f.value.trim()), err = $('.field-err', f.parentNode);
         err.hidden = ok; f.setAttribute('aria-invalid', String(!ok)); f.parentNode.classList.toggle('has-error', !ok);
         if (!ok) { okAll = false; firstBad = firstBad || f; }
       });
       if (!okAll) { firstBad.focus(); return; }
-      submit('weddingInquiry', { type: form.elements.type.value, date: form.elements.date.value, name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), notes: form.elements.notes.value.trim(), estimator: { bride: W.bride, brideService: W.bride ? W.brideSvc : null, others: { both: W.n.both, makeup: W.n.makeup, hair: W.n.hair }, zone: W.zone, early: W.early }, estimate: estimate() }).then(function () {
-        done.innerHTML = '<p class="signup-done-h">Inquiry sent.</p><p' + concept('Inquiry hook: connect your form or email tool') + '>I will reply by email. The fastest next step is a quick call about your date.</p>' +
+      submit('weddingInquiry', { type: form.elements.type.value, date: form.elements.date.value, name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), notes: form.elements.notes.value.trim(), estimator: { bride: W.bride, brideService: W.bride ? W.brideSvc : null, others: { both: W.n.both, makeup: W.n.makeup, hair: W.n.hair }, zone: W.zone, early: W.early }, estimate: estimate() }).then(function () {
+        done.innerHTML = '<p class="signup-done-h">Inquiry sent.</p><p' + concept('Inquiry hook: connect your form or email tool') + '>Your inquiry is with me. I will call you to talk it through. Once we have, I will book it in and take the retainer by Zelle.</p>' +
           '<button type="button" class="btn btn-book" data-book="bridal-call">Book the free 15-minute call</button>';
         form.hidden = true; done.hidden = false; done.focus();
       });
@@ -1223,7 +1227,7 @@
     $('[data-q-lines]', d).innerHTML = r.lines.map(function (l) { return '<li><span>' + esc(l.label) + '</span><span>' + money(l.amount) + '</span></li>'; }).join('');
     $('[data-q-total]', d).textContent = money(r.total);
     $('[data-q-fine]', d).textContent = duration(r.minutes).replace(/^\w/, function (c) { return c.toUpperCase(); }) + (s.weekdaysOnly ? ', on a weekday' : '') + '. ' +
-      (r.total ? retainerWord(s) + ' of ' + money(r.retainer) + ' after we talk, ' + money(r.balance) + ' on the day. Zelle or cash.' : 'Free.') +
+      (r.total ? retainerWord(s) + ' of ' + money(r.retainer) + ' after we talk, ' + money(r.balance) + ' on the day. Zelle.' : 'Free.') +
       ' A start before 7am adds ' + money(addonFor('early').price) + '; you choose the time next.';
     $('[data-q-go]', d).textContent = 'Book this, ' + money(r.total).toLowerCase();
   }

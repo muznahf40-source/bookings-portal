@@ -20,14 +20,14 @@ html[data-glam] {
   /* THE COLOR SET: Espresso and blush, Muznah's pick (homework, Part 3, Q1): case and ink #2E1C14, ground #E9CFC4,
      accent #B76E5C, rose gold. Everything else is mixed from these. Buttons are espresso, because type on the
      rose gold does not reach 4.5:1; the rose gold is the lipstick, its stroke, underlines and the metal. */
-  --m-ground: #e9cfc4;     /* blush: the page */
-  --m-light: #fbf1ec;      /* where the light falls on it */
-  --m-paper: #fdf7f4;      /* labels, panels, fields */
-  --m-ink: #2e1c14;        /* espresso: type */
-  --m-accent: #b76e5c;     /* rose gold: the lipstick and its stroke, underlines, a chosen day */
-  --m-shimmer: #d6a594;    /* a lighter rose gold: hairlines, the catch of light, selected tints */
+  --m-ground: #f0e8da;     /* beige: the page */
+  --m-light: #f8f3ea;      /* where the light falls on it */
+  --m-paper: #fcfaf5;      /* labels, panels, fields */
+  --m-ink: #2b211a;        /* warm near-black: type */
+  --m-accent: #a85d5d;     /* rose: the lipstick and its stroke, underlines, a chosen day */
+  --m-shimmer: #cdb09f;    /* a lighter rose gold: hairlines, the catch of light, selected tints */
 
-  --m-case: #2e1c14;       /* the lipstick's lacquer: espresso. Its metal is the rose gold above. */
+  --m-case: #2b211a;       /* the lipstick's lacquer. Its metal is the rose gold above. */
   --m-btn: var(--m-ink);  --m-on-btn: var(--m-paper);
   --m-tint: color-mix(in srgb, var(--m-ground) 80%, var(--m-shimmer));     /* a deeper blush for the closing band */
   --m-soft: color-mix(in srgb, var(--m-ink) 74%, var(--m-ground));         /* quiet type */

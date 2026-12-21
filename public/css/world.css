@@ -24,13 +24,13 @@
   /* THE PALETTE: Espresso and blush, Muznah's pick (homework, Part 3, Q1): case and ink #2E1C14, ground #E9CFC4,
      accent #B76E5C (rose gold). Controls are filled with the espresso, because type on the rose gold does not reach 4.5:1;
      the rose gold is the metal, the link underline and the lipstick (next.css). */
-  --case: #2e1c14;      /* espresso: deep panels */
-  --ground: #e9cfc4;    /* blush: the page */
-  --ink: #2e1c14;       /* espresso: type */
+  --case: #2b211a;      /* espresso: deep panels */
+  --ground: #f0e8da;    /* blush: the page */
+  --ink: #2b211a;       /* espresso: type */
   --accent: #2e1c14;    /* every control that books or buys */
-  --paper: #fbf3ef;     /* the leaflet, type on the espresso */
+  --paper: #fcfaf5;     /* the leaflet, type on the espresso */
   --counter: #5a3226;   /* a warmer espresso, for the learning band */
-  --rose: #b76e5c;      /* rose gold */
+  --rose: #a85d5d;      /* rose gold */
 
   --metal: var(--rose);
   --on-accent: var(--paper);

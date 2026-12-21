@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Muses by Muz: the open layout.
+   Loaded after next.css. It turns the board of rounded tiles into open sections
+   on the beige page: no cards, no shadows, thin rules, big photographs, light
+   type and flat buttons. The hero and the dialogs are untouched.
+   ========================================================================== */
+
+html[data-glam] { --sec-y: clamp(56px, 8vw, 112px); --wrap-max: 1320px; }
+
+/* ---------- header: small capitals, like a boutique ---------- */
+.top-nav a { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+.top-nav a::after { height: 1px; }
+.mark span { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- flat buttons on the page (dialogs keep their own) ---------- */
+.top .b, .hero .b, .bento .b, .foot .b, .guidebar .b {
+  border-radius: 0; text-transform: uppercase; letter-spacing: .12em; font-size: .76rem; font-weight: 500; min-height: 48px; padding: 0 1.9em; box-shadow: none;
+}
+.top .b--sm, .foot .b--sm { min-height: 40px; padding: 0 1.5em; }
+.top .b:hover, .hero .b:hover, .bento .b:hover, .foot .b:hover { transform: none; box-shadow: none; }
+.top .b::after, .hero .b::after, .bento .b::after, .foot .b::after { display: none; }
+.hero .b--line, .bento .b--line { box-shadow: inset 0 0 0 1px var(--m-ink); }
+.bento .lk, .hero .lk { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; text-decoration-thickness: 1px; text-underline-offset: .5em; }
+
+/* ---------- the page is one column of open sections ---------- */
+.bento { display: block; margin: 0; padding: 0 var(--pad); }
+.bento > .t {
+  position: relative; overflow: visible; isolation: auto; border-radius: 0; background: none; box-shadow: none; color: var(--m-ink);
+  border-top: 1px solid var(--m-line); padding: var(--sec-y) 0; transform: none; transition: none;
+}
+.bento > .t:hover, .bento > .t:focus-within { transform: none; box-shadow: none; }
+.bento > .t-do { border-top: 0; padding-top: clamp(24px, 4vw, 48px); }
+.bento .h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -.03em; line-height: 1.08; }
+.bento .h2, .t-muz .h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 300; letter-spacing: -.035em; }
+.bento p { max-width: 36em; }
+
+/* ---------- what I do: the five photographs ---------- */
+.t-do { display: block; padding: var(--sec-y) 0; }
+.do-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; padding: 0 0 28px; }
+.do-head p { font-size: .98rem; max-width: 34em; }
+.t-do .strip { height: clamp(440px, 68svh, 640px); gap: 6px; }
+.t-do .svc { border-radius: 0; --band: 70px; background: var(--m-tint); }
+.svc-tab { background: color-mix(in srgb, var(--m-ground) 90%, transparent); }
+.svc-name { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.svc-card { background: var(--m-ground); }
+.svc-what .h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 300; }
+.svc-meta b { font-weight: 400; }
+
+/* ---------- bridal and groups: a photograph, and the five ways to book ---------- */
+.t-wed { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(28px, 5vw, 80px); row-gap: 18px; align-items: start; }
+.pal { display: contents; }
+.pal-mirror { grid-column: 1; grid-row: 1 / 7; align-self: stretch; min-height: 440px; border-radius: 0; box-shadow: none; background: var(--m-tint); }
+.pal-mirror::after { display: none; }
+.pal-mirror img { object-position: 46% 18%; }
+.wed-head, .pal-pans, .wed-info, .t-wed > .acts, .wed-ret { grid-column: 2; }
+.wed-head { display: block; }
+.wed-head .h3 { margin-bottom: 10px; }
+.wed-head p { font-size: .98rem; color: var(--m-soft); }
+.pal-pans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 8px; margin-top: 6px; }
+.pan, .pan:nth-child(n+4) { grid-column: auto; grid-template-rows: 64px auto; gap: 8px; }
+.pan-well { border-radius: 0; box-shadow: none; height: 64px; }
+.pan-well::after { box-shadow: none; }
+.pan[aria-checked="true"] .pan-well { box-shadow: 0 0 0 2px var(--m-paper), 0 0 0 3px var(--m-ink); }
+.pan:hover .pan-well { box-shadow: 0 0 0 2px var(--m-paper), 0 0 0 3px color-mix(in srgb, var(--m-ink) 50%, transparent); }
+.pan[aria-checked="true"]:hover .pan-well { box-shadow: 0 0 0 2px var(--m-paper), 0 0 0 3px var(--m-ink); }
+.pan-press { display: none; }
+.pan-name { white-space: normal; overflow: visible; text-overflow: clip; font-size: .72rem; line-height: 1.2; letter-spacing: .02em; color: var(--m-soft); }
+.pan[aria-checked="true"] .pan-name { color: var(--m-ink); font-weight: 600; }
+.wed-info { padding-top: 8px; }
+.wed-top b { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 300; }
+.wed-top span { color: var(--m-ink); font-weight: 500; }
+.wed-line { font-size: 1rem; }
+.wed-ret { margin: 0; }
+
+/* ---------- learn from me: the video, and what is on offer ---------- */
+.t-class { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.learn-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--m-tint); }
+.t-bg, .t-class .t-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 30%; }
+.t--photo:hover .t-bg { transform: none; }
+.clip-toggle { right: 12px; top: 12px; }
+.t-label { position: static; display: grid; gap: 14px; padding: 0; background: none; border-radius: 0; }
+.t-label p { font-size: 1rem; line-height: 1.5; }
+.t-label .acts { margin-top: 10px; gap: 10px 22px; }
+
+/* ---------- guides to keep ---------- */
+.t-guides.t--case { background: none; color: var(--m-ink); --band: none; }
+.t-guides { container-type: normal; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto; gap: clamp(28px, 5vw, 80px); align-items: center; padding: var(--sec-y) 0; overflow: visible; }
+.guides-head { align-content: center; gap: 12px; }
+.guides-head p { color: var(--m-soft); font-size: 1rem; }
+.guides { --cw: clamp(140px, 17vw, 220px); grid-template-columns: repeat(2, var(--cw)); gap: clamp(14px, 2vw, 28px); padding-bottom: 8px; }
+.cv { border-radius: 0; box-shadow: 0 18px 24px -20px rgba(43, 33, 26, .5); }
+.cv-flag { border-radius: 0; background: var(--m-ink); letter-spacing: .06em; text-transform: uppercase; font-size: .62rem; left: 0; top: -12px; }
+.cv-foot { border-radius: 0; box-shadow: 0 16px 26px -14px rgba(43, 33, 26, .45); }
+
+/* ---------- about: her words, in full, beside her photograph ---------- */
+.t-muz { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center; background: none; }
+.muz-text { padding: 0; gap: 16px; }
+.muz-text .lede { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.muz-value { border-left: 1px solid var(--m-ink); font-size: 1rem; }
+.facts { font-size: 1.1rem; }
+.facts b { color: var(--m-accent); font-weight: 500; }
+.muz-review { margin: 10px 0 0; padding-top: 18px; border-top: 1px solid var(--m-line); font-size: 1.05rem; line-height: 1.55; color: var(--m-ink); max-width: 34em; }
+.muz-review p { font-style: normal; }
+.muz-review cite { display: block; margin-top: 10px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--m-soft); }
+.muz-photo { align-self: stretch; min-height: 380px; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; background: var(--m-tint); }
+.muz-photo img { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; object-position: 62% 38%; }
+.t-muz:hover .muz-photo img { transform: none; }
+
+/* ---------- the last call to book: a flat dark band ---------- */
+.bento > .t-book { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; width: 100%; margin: 0 0 clamp(40px, 6vw, 80px); padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 56px); border: 0; border-top: 0; background: var(--m-ink); color: var(--m-paper); text-align: left; }
+.bento > .t-book:hover { background: color-mix(in srgb, var(--m-ink) 92%, var(--m-accent)); }
+.t-book::after { display: none; }
+.t-book-big { font-size: clamp(2rem, 4.4vw, 3.8rem); font-weight: 300; letter-spacing: -.035em; }
+.t-book-sub { font-size: 1rem; max-width: 26em; opacity: .85; }
+
+/* ---------- good to know, and the footer: plain lines ---------- */
+.good { margin: 0 var(--pad) clamp(28px, 4vw, 48px); padding: 0; gap: 0 clamp(28px, 5vw, 80px); }
+.good .w-fold { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid var(--m-line); padding: 0; }
+.foot { border-top: 1px solid var(--m-line); }
+
+/* wide windows that are short: keep the words, the page scrolls anyway */
+@media (max-height: 700px) and (min-width: 761px) {
+  .do-head p, .t-label p, .guides-head p, .muz-text .lede, .wed-head p { display: block; }
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .bento { display: block; }
+  .bento > .t { grid-column: auto; grid-row: auto; }
+  .t-muz { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto; align-items: center; }
+  .t-guides { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  html[data-glam] { --sec-y: 44px; }
+  .bento { padding: 0 var(--pad); }
+  .bento > .t { grid-column: auto; padding: var(--sec-y) 0; }
+  .bento > .t-do { padding-top: 24px; }
+  .do-head { padding-bottom: 18px; }
+  .t-do .strip { height: auto; }
+  .svc-tab, .svc.is-on .svc-tab { border-radius: 0; background: none; box-shadow: inset 0 0 0 1px var(--m-line); }
+  .svc.is-on .svc-tab[aria-expanded="true"] { background: var(--m-ink); color: var(--m-paper); }
+  .svc-media { border-radius: 0; }
+  .t-wed { display: block; }
+  .pal { display: block; height: auto; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .pal-mirror { height: 360px; min-height: 0; margin-bottom: 22px; }
+  .wed-head { margin-bottom: 8px; }
+  .wed-head p { display: block; }
+  .pal-pans { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 14px; }
+  .pan, .pan:nth-child(n+4) { grid-template-rows: 46px auto; }
+  .pan-well { height: 46px; }
+  .pan-name { font-size: .62rem; }
+  .t-wed .acts { margin-top: 10px; }
+  .t-wed .acts .b { flex: 1 1 100%; }
+  .t-class { display: block; height: auto; }
+  .learn-media { margin-bottom: 22px; }
+  .t-guides { display: block; }
+  .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; gap: 12px; }
+  .cv-foot { width: 100%; margin-left: 0; left: 0; }
+  .guides li:last-child .cv-foot { left: 0; right: auto; }
+  .t-muz { display: block; }
+  .muz-photo { aspect-ratio: 4 / 5; min-height: 0; margin-top: 26px; }
+  .bento > .t.t-book { flex-direction: column; align-items: flex-start; height: auto; padding: 36px 24px; margin-bottom: 36px; }
+  .foot { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; }
+  .foot-social { grid-column: 1; grid-row: auto; }
+  .foot .b { justify-self: start; }
+  .good { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- the sign-up pop-up: a photograph on the left, the form on the right ---------- */
+html[data-glam] #dlg-signup { width: min(920px, calc(100vw - 24px)); }
+html[data-glam] .panel-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0; overflow: hidden; border-radius: 0; background: var(--m-paper); }
+.split-photo { position: relative; margin: 0; min-height: 520px; background: var(--m-tint); }
+.split-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.split-body { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(32px, 5vw, 64px) clamp(26px, 4.5vw, 56px); }
+html[data-glam] .panel-split .panel-title { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 300; letter-spacing: -.035em; line-height: 1.04; margin: 0; }
+html[data-glam] .panel-split .panel-lede { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--m-soft); }
+.panel-split .signup { gap: 14px; }
+.panel-split .signup .chips { display: none; }
+.panel-split .signup-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.panel-split .signup-fine { display: none; }
+html[data-glam] .panel-split .field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html[data-glam] .panel-split .field input { min-height: 54px; border-radius: 0; background: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-ink) 38%, transparent); }
+html[data-glam] .panel-split .field input:focus-visible { border-radius: 0; box-shadow: inset 0 0 0 2px var(--m-ink); }
+html[data-glam] .panel-split .btn { border-radius: 0; min-height: 54px; width: 100%; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; box-shadow: none; }
+html[data-glam] .panel-split .btn::after { display: none; }
+html[data-glam] .panel-split .dlg-x { z-index: 3; background: color-mix(in srgb, var(--m-paper) 90%, transparent); border-radius: 50%; }
+.panel-split .signup-done { gap: 14px; }
+@media (max-width: 760px) {
+  html[data-glam] .panel-split { grid-template-columns: minmax(0, 1fr); }
+  .split-photo { min-height: 0; height: 170px; }
+  .split-photo img { object-position: 50% 24%; }
+  .split-body { padding: 24px 22px 28px; gap: 14px; }
+}
+
+/* ---------- from my shoot: four photographs in one row, each at its own shape ---------- */
+.t-gallery .h3 { margin-bottom: 28px; }
+.gal { display: flex; gap: clamp(8px, 1.2vw, 16px); align-items: flex-start; }
+.gal figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; overflow: hidden; background: var(--m-tint); }
+.gal img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .gal { flex-wrap: wrap; }
+  .gal figure { flex: 1 1 calc(50% - 8px); }
+  .gal figure:nth-child(n+3) { flex-basis: 100%; }
+}
