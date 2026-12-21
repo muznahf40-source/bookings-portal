@@ -784,9 +784,9 @@
   function openSignup(kind, opts) {
     var d = getDialog('dlg-signup', 'dlg-small', 'Sign up');
     d.innerHTML = '<div class="panel s-paper panel-split">' + closeBtn('Close') +
-      '<figure class="split-photo"><img src="assets/photos/web/solo-brush-cheek.jpg" alt="Muznah holding a brush to her cheek" width="900" height="1125"></figure>' +
+      '<figure class="split-photo"><img src="assets/photos/web/solo-brush-cheek.jpg" alt="Muznah holding a brush to her cheek" width="900" height="1125"><figcaption>Soft glam, skin first.</figcaption></figure>' +
       '<div class="split-body">' +
-      '<h2 class="panel-title" tabindex="-1">Get the free soft glam guide</h2>' +
+      '<p class="split-eyebrow">Muses by Muz &middot; The free guide</p><h2 class="panel-title" tabindex="-1">Get the free soft glam guide</h2>' +
       '<p class="panel-lede">The handful of steps I teach everyone first: skin, base, eyes and a finish that lasts through photos. One email with the guide, then my occasional notes.</p>' +
       '<div class="signup-mount"></div></div></div>';
     buildSignup($('.signup-mount', d), 'guide');
@@ -971,18 +971,14 @@
   var SVC_KEYS = ['both', 'makeup', 'hair'];
   function svcWord(s) { return { both: 'hair and makeup', makeup: 'makeup only', hair: 'hair only' }[s]; }
   /* The wedding and group estimate. Rates come from MUSES.wedding (her homework answers, round 2 2026-12-09).
-     Her bride-and-three package applies whenever the bride has hair and makeup and at least three others do too; anyone past
-     three is added at the per-person rate. Two people's makeup with no bride is $350. Otherwise a flat rate per person: makeup and hair together take
+     One flat rate per person. Guests (everyone but the bride) take groupOff off together once there are groupMin of them, so adding a person or a service never lowers the total. Makeup and hair together take
      comboOff off the bride's two, and 2 events take twoEventsOff (each event is
      charged, travel included). Hair depends on the style, so hair lines say "from". */
   function estimate() {
     var w = M.wedding, P = w.packages || {}, lines = [], people = 0, from = false, n = { both: W.n.both, makeup: W.n.makeup, hair: W.n.hair };
     var others = n.both + n.makeup + n.hair, pkg = false;
-    // The bride-and-three package keeps applying when the party is bigger: anyone past it is added at the per-person rate (Sameer, 2026-12-09).
-    if (W.bride && W.brideSvc === 'both' && P.party && n.both >= P.party.people) { lines.push({ label: P.party.label, amount: P.party.price }); people = 1 + P.party.people; n.both -= P.party.people; pkg = true; }
-    else if (!W.bride && P.guests && n.makeup === P.guests.people && !n.both && !n.hair) { lines.push({ label: P.guests.label, amount: P.guests.price }); people = P.guests.people; n.makeup = 0; pkg = true; }
     {
-      if (W.bride && !pkg) {
+      if (W.bride) {
         people += 1;
         if (W.brideSvc !== 'hair') lines.push({ label: 'Bride, makeup', amount: w.bride.makeup });
         if (W.brideSvc !== 'makeup') { lines.push({ label: 'Bride, hair, from', amount: w.bride.hair }); from = true; }
@@ -992,6 +988,11 @@
         var c = n[k], f = !!(w.personFrom && w.personFrom[k]); if (!c) return; if (f) from = true;
         lines.push({ label: c + (c === 1 ? ' person, ' : ' people, ') + svcWord(k) + (f ? ', from' : ''), amount: c * w.person[k] }); people += c;
       });
+      // one simple group rate, so booking more never costs less: the guests (not the bride) take groupOff off when there are groupMin or more
+      if (others >= (w.groupMin || 2) && w.groupOff) {
+        var gsub = n.both * w.person.both + n.makeup * w.person.makeup + n.hair * w.person.hair;
+        lines.push({ label: 'Group of ' + others + ', ' + Math.round(w.groupOff * 100) + '% off', amount: -Math.round(gsub * w.groupOff) });
+      }
     }
     var sub = lines.reduce(function (s, l) { return s + l.amount; }, 0);
     if (people) {
@@ -1033,7 +1034,7 @@
         '<div class="chips" data-bride-svc role="group" aria-label="The bride is having">' + seg('brideSvc', svcOpts, W.brideSvc) + '</div></fieldset>' +
       '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">2</span>Who else, and what are they having?</legend>' +
         '<div class="steppers">' + stepper('both', 'Hair and makeup') + stepper('makeup', 'Makeup only') + stepper('hair', 'Hair only') + '</div>' +
-        '<p class="est-hint">Most parties just set the first row.</p></fieldset>' +
+        '<p class="est-hint">Most parties just set the first row. I can do up to 4 people at a time, the bride included.</p><p class="est-hint est-cap" data-cap-note hidden>That is my limit for one booking. For a bigger party, send the inquiry and we will plan it in rounds.</p></fieldset>' +
       '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">3</span>Where are you getting ready?</legend><div class="chips chips-stack">' + seg('zone', [[0, 'At my studio, Medical Center <em>No travel fee</em>']].concat(M.zones.map(function (z) { return [z.id, esc(z.areas.join(', ')) + (z.fee ? ' <em>+' + money(z.fee) + '</em>' : '')]; })), W.zone) + '</div></fieldset>' +
       '<fieldset class="est-q"><legend><span class="est-qn" aria-hidden="true">4</span>An early start, or two events?</legend><label class="check"><input type="checkbox" name="early"' + (W.early ? ' checked' : '') + '><span>Starting before ' + time12(w.earlyBefore) + ' <em>+' + money(w.earlyFee) + '</em></span></label>' +
         '<label class="check"><input type="checkbox" name="events2"' + (W.events === 2 ? ' checked' : '') + '><span>Two events <em>' + Math.round(w.twoEventsOff * 100) + '% off</em></span></label></fieldset>' +
@@ -1053,19 +1054,27 @@
       countTo(totalEl, e.total);
       $('[data-est-mini]', m).textContent = e.total ? money(e.total) : '$0';
       $('[data-bride-svc]', m).hidden = !W.bride;
+      var full = guestCount() >= guestCap(); Array.prototype.forEach.call(m.querySelectorAll('[data-step="1"]'), function (b) { b.disabled = full; });
+      var capNote = $('[data-cap-note]', m); if (capNote) capNote.hidden = !full;
       linesEl.innerHTML = e.lines.map(function (l) { return '<li><span>' + esc(l.label) + '</span><span>' + money(l.amount) + '</span></li>'; }).join('') || '<li><span>Add at least one person</span><span></span></li>';
       fineEl.textContent = 'This is an estimate, not a quote.' + (e.from ? ' Hair depends on the style, so hair starts from the lowest.' : '');
       $('[data-est-from]', m).hidden = !e.from;
       if (W.date) showDate();
       syncInquiry();
     }
+    // she can do four people at once, the bride included
+    function guestCap() { return (M.wedding.maxPeople || 4) - (W.bride ? 1 : 0); }
+    function guestCount() { return W.n.both + W.n.makeup + W.n.hair; }
     form.addEventListener('change', function () {
-      W.bride = form.elements.bride.checked; W.brideSvc = form.elements.brideSvc.value; W.zone = +form.elements.zone.value; W.early = form.elements.early.checked; W.events = form.elements.events2.checked ? 2 : 1; update();
+      W.bride = form.elements.bride.checked; W.brideSvc = form.elements.brideSvc.value; W.zone = +form.elements.zone.value; W.early = form.elements.early.checked; W.events = form.elements.events2.checked ? 2 : 1;
+      ['hair', 'makeup', 'both'].forEach(function (k) { while (guestCount() > guestCap() && W.n[k] > 0) { W.n[k]--; form.elements['n_' + k].value = W.n[k]; } });
+      update();
     });
     form.addEventListener('click', function (e) {
       var b = e.target.closest('[data-step]'); if (!b) return;
-      var k = b.getAttribute('data-k');
-      W.n[k] = Math.max(0, Math.min(20, W.n[k] + (+b.getAttribute('data-step')))); form.elements['n_' + k].value = W.n[k]; update();
+      var k = b.getAttribute('data-k'), d = +b.getAttribute('data-step');
+      if (d > 0 && guestCount() >= guestCap()) return;
+      W.n[k] = Math.max(0, Math.min(20, W.n[k] + d)); form.elements['n_' + k].value = W.n[k]; update();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     var held = '';
@@ -1074,7 +1083,7 @@
       var e = estimate(), taken = hash(rules().seed + '|wed|' + W.date) % 4 === 0;
       if (taken) res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' is already booked.</strong> Send the inquiry anyway and I will tell you if anything opens up.</p>';
       else res.innerHTML = '<p' + concept('Demo availability, not her real calendar') + '><strong>' + esc(longDateY(W.date)) + ' looks open.</strong> Hold it for ' + w.dateHoldDays + ' days while you decide.</p>' +
-          '<button type="button" class="btn btn-ink btn-block" data-hold>Ask me to hold this date</button><p class="est-fine">' + money(w.dateHold) + ' keeps it for ' + w.dateHoldDays + ' days, paid by Zelle once we have talked.</p>';
+          '<button type="button" class="btn btn-ink btn-block" data-hold>Ask me to hold this date</button><p class="est-fine">' + money(w.dateHold) + ' keeps it for ' + w.dateHoldDays + ' days, paid by Zelle once we have talked. It counts toward your 50% retainer.</p>';
     }
     function checkDate() {
       W.date = dateIn.value; held = '';

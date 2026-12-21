@@ -194,13 +194,32 @@ html[data-glam] .panel-split .dlg-x { z-index: 3; background: color-mix(in srgb,
   .split-body { padding: 24px 22px 28px; gap: 14px; }
 }
 
-/* ---------- from my shoot: four photographs in one row, each at its own shape ---------- */
-.t-gallery .h3 { margin-bottom: 28px; }
-.gal { display: flex; gap: clamp(8px, 1.2vw, 16px); align-items: flex-start; }
-.gal figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; overflow: hidden; background: var(--m-tint); }
-.gal img { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) {
-  .gal { flex-wrap: wrap; }
-  .gal figure { flex: 1 1 calc(50% - 8px); }
-  .gal figure:nth-child(n+3) { flex-basis: 100%; }
-}
+
+/* ---------- the pop-up, in the manner of a classic beauty book: black and white plate, high-contrast serif, thin rules ---------- */
+html[data-glam] #dlg-signup .panel-split { background: #fbfaf7; color: #111; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .55); position: relative; }
+html[data-glam] #dlg-signup .panel-split::after { content: ''; position: absolute; inset: 10px; border: 1px solid #111; pointer-events: none; z-index: 2; }
+#dlg-signup .split-photo { background: #e9e9e9; }
+#dlg-signup .split-photo img { filter: grayscale(1) contrast(1.08); object-position: 50% 28%; }
+#dlg-signup .split-photo figcaption { position: absolute; left: 24px; bottom: 22px; z-index: 3; font: italic 500 .95rem/1 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+#dlg-signup .split-body { padding: clamp(40px, 5vw, 68px) clamp(32px, 4.6vw, 60px); gap: 20px; }
+.split-eyebrow { margin: 0; font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; color: #111; }
+html[data-glam] #dlg-signup .panel-split .panel-title { font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(2.2rem, 4vw, 3.4rem); letter-spacing: -.01em; line-height: 1.02; color: #111; }
+html[data-glam] #dlg-signup .panel-split .panel-lede { color: #333; font-size: .98rem; }
+html[data-glam] #dlg-signup .panel-split .field input { background: transparent; box-shadow: inset 0 -1px 0 #111; min-height: 50px; padding-inline: 2px; }
+html[data-glam] #dlg-signup .panel-split .field input:focus-visible { box-shadow: inset 0 -2px 0 #111; }
+html[data-glam] #dlg-signup .panel-split .btn { background: #111; color: #fff; }
+html[data-glam] #dlg-signup .panel-split .dlg-x { z-index: 4; background: #fbfaf7; border-radius: 0; }
+@media (max-width: 760px) { #dlg-signup .split-photo figcaption { left: 18px; bottom: 14px; } }
+
+/* ---------- kind words: real reviews, in columns (the section stays hidden until there are three or more in content.js) ---------- */
+.t-reviews[hidden] { display: none; }
+.t-reviews .h3 { margin-bottom: 32px; }
+.rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px); }
+.rev { margin: 0; padding-top: 18px; border-top: 1px solid var(--m-ink); }
+.rev p { font-size: 1.05rem; line-height: 1.55; max-width: none; }
+.rev cite { display: block; margin-top: 12px; font-style: normal; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--m-soft); }
+@media (max-width: 900px) { .rev-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the estimator: at four people the plus buttons rest */
+.stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.est-cap { color: var(--m-ink); font-weight: 500; }

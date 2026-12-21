@@ -126,19 +126,18 @@ window.MUSES = {
 
   /* Wedding and group rates (rows 13-33, round 2 2026-12-09). Flat rate per person. The bride's makeup is $350 and
      her hair from $175 (hair depends on the style); makeup and hair together take 5% off (comboOff above).
-     Another person: $300 for hair and makeup, $200 makeup, hair from $75.
-     Her two set prices stay exactly as written: the bride and three people, hair and makeup, $1000; two people
-     (no bride), makeup, $350. Any other size: per-person rates (no group discount, by Sameer 2026-12-09), 5% off for 2 events.
-     South Asian multi-day: $200 an event when booked for three events. */
+     Another person: $325 for hair and makeup, $250 makeup, hair from $75.
+     One simple rule: bride $350 makeup, $175 hair (5% off the two together); guests $325 hair and makeup, $250 makeup, hair from $75;
+     guests take 10% off together from 2 up (so two people's makeup is $450). 5% off for 2 events. South Asian multi-day: $300 an event
+     when booked for three events. */
   wedding: {
     bride:  { makeup: 350, hair: 175 },
-    person: { both: 300, makeup: 200, hair: 75 },
+    person: { both: 325, makeup: 250, hair: 75 },
     personFrom: { hair: true },     // hair depends on the style: the estimate shows "from"
-    packages: {
-      party:  { price: 1000, people: 3, label: 'Bride and 3 people, hair and makeup' },
-      guests: { price: 350, people: 2, label: '2 people, makeup' },
-      multi:  { perEvent: 200, events: 3 }
-    },
+    groupOff: 0.10,                     // guests (everyone but the bride) take 10% off together, from 2 guests up
+    groupMin: 2,
+    maxPeople: 4,                       // the most she can do in one go, the bride included
+    packages: { multi: { perEvent: 300, events: 3 } },
     twoEventsOff: 0.05,                      // 5% off when booking 2 events
     earlyBefore: '07:00',      // a start before this adds the early fee
     earlyFee: 25,
@@ -231,7 +230,7 @@ window.MUSES = {
     { value: '20', label: 'seat masterclass, October 2026' }
   ],
 
-  // Only reviews the client agreed to (row 228). Review 2 is left off: "They said I can use it" was not ticked.
+  // Only real reviews the client agreed to share (row 228). Add more as { text: 'what they said', who: 'First name', what: 'quince' }. The "Kind words" section on the home page appears once there are three or more.
   reviews: [
     { text: 'My makeup looked flawless. I got so many compliments, and it lasted throughout my shoot.', who: 'Rav', what: 'Photoshoot' }
   ],

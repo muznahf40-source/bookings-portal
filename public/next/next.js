@@ -325,17 +325,18 @@
      read from content.js (wedding and its packages), so they move with it. Pressing a pan shows what it is,
      and the button then opens the group quote with that option already set. */
   var WD = M.wedding, PK = WD.packages, trial = svc('bridal-trial');
+  var brideBoth = WD.bride.makeup + WD.bride.hair - Math.round((WD.bride.makeup + WD.bride.hair) * M.comboOff), partyTotal = brideBoth + 3 * WD.person.both - Math.round(3 * WD.person.both * WD.groupOff);
   var OPTIONS = [      // set: what the group quote is opened with, so the price on the pan is the total that quote shows (before travel)
     { id: 'bride', name: 'Bride only', tag: 'Bride only', say: 'bride only', shade: '#b5475f', finish: 'satin', line: 'Your makeup on the day. Add hair in the quote if you want it. I come to you.',
       price: money(WD.bride.makeup) + ', makeup', set: { bride: 'makeup', type: 'wedding' } },
     { id: 'party', name: 'Bride and party', tag: 'With party', say: 'bride and party', shade: '#dba198', finish: 'satin', line: 'You and three people getting ready with you, hair and makeup, on one schedule.',
-      price: money(PK.party.price) + ' for you and three', set: { bride: 'both', both: 3, type: 'wedding' } },
+      price: money(partyTotal) + ' for you and three', set: { bride: 'both', both: 3, type: 'wedding' } },
     { id: 'multi', name: 'South Asian multi-day', tag: 'Multi-day', say: 'South Asian multi-day', shade: '#c79a5e', finish: 'shimmer', line: 'Mehndi, nikkah, shaadi, walima: a look and a plan for each event, when you book me for ' + PK.multi.events + ' events.',
       price: money(PK.multi.perEvent) + ' an event', set: { bride: 'makeup', type: 'wedding' } },
     { id: 'trial', name: 'Trial run', tag: 'Trial run', say: 'a trial run', shade: '#e6c9b3', finish: 'matte', line: trial.blurb,
       price: money(trial.studio), book: 'bridal-trial' },
     { id: 'guests', name: 'Family and guests', tag: 'Family and guests', say: 'family and guests', shade: '#8f5566', finish: 'satin', line: 'Mothers, sisters, guests: makeup for two. No bride needed.',
-      price: money(PK.guests.price) + ' for two', set: { bride: null, makeup: 2, type: 'group' } }
+      price: money(2 * WD.person.makeup - Math.round(2 * WD.person.makeup * WD.groupOff)) + ' for two', set: { bride: null, makeup: 2, type: 'group' } }
   ];
   var palBox = $('[data-pal]'), wedInfo = $('.wed-info'), wedBtn = $('[data-wed-quote]'), pans = [], wedSel = -1;
   /* pressed powder, seen from above: a fine weave from the press, a little mottling, grain; the shimmer pan carries flecks */
@@ -452,6 +453,14 @@
     if (hasGuide() || store.get('muses.popup') === '1' || $('dialog[open]') || !Muses.openSignup) return;
     store.set('muses.popup', '1'); Muses.openSignup('guide', {});
   }, 9000);
+
+  // kind words: real reviews only, from content.js (M.reviews). The section stays hidden until there are three or more.
+  var revBox = $('[data-reviews]'), revGrid = $('[data-rev-grid]');
+  if (revBox && revGrid && M.reviews && M.reviews.length >= 3) {
+    var esc2 = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    revGrid.innerHTML = M.reviews.map(function (r) { return '<blockquote class="rev"><p>\u201C' + esc2(r.text) + '\u201D</p><cite>' + esc2(r.who) + (r.what ? ', ' + esc2(r.what) : '') + '</cite></blockquote>'; }).join('');
+    revBox.hidden = false;
+  }
 
   /* ---------- 5. Small things ---------- */
   doc.addEventListener('click', function (e) {
