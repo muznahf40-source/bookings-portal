@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Muses by Muz: layout of the other pages (learn, today, the guide).
+   Tokens, surfaces and components are in world.css; this file only places them.
+   Each page is a few screens. Each section is one screen on a desktop, as on the
+   home page, and the depth is behind a control rather than down the page.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+main { display: block; overflow-x: clip; }
+.w-top nav a[aria-current="page"] { opacity: 1; box-shadow: 0 1px 0 var(--gold); }
+.p-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; }
+.p-acts .w-link, .p-acts .linkbtn { font-size: .88rem; }
+
+
+/* ---------- the shades ----------
+   Every colour on these pages is a world.css token or a mix of two. The dots on the label and the
+   pressed shades in the kit tray are named here, so a change of palette in world.css carries through. */
+.p-label a[data-pan="soft-glam"] { --c: color-mix(in srgb, var(--clay-lit) 78%, var(--powder)); }
+.p-label a[data-pan="events"] { --c: var(--gold-lo); }
+.p-label a[data-pan="hair"] { --c: color-mix(in srgb, var(--clay-deep) 70%, var(--umber)); }
+.p-label a[data-pan="bridal"] { --c: var(--red); }
+.p-label a[data-pan="learn"] { --c: var(--curtain); }
+.p-label a[data-pan="about"] { --c: color-mix(in srgb, var(--red) 55%, var(--powder)); }
+.p-shade--learn { --c: var(--curtain); }
+.p-shade--today { --c: var(--paper-shade); }
+main[data-product="soft-glam-101"] { --shade: color-mix(in srgb, var(--clay-lit) 78%, var(--powder)); }
+.p-shade--product { --c: var(--shade, var(--clay-lit)); }
+[data-step="skin-prep"] { --c: color-mix(in srgb, var(--powder) 86%, var(--clay-lit)); }
+[data-step="primer"] { --c: color-mix(in srgb, var(--powder) 68%, var(--clay-lit)); }
+[data-step="complexion"] { --c: color-mix(in srgb, var(--powder) 42%, var(--clay-lit)); }
+[data-step="concealer"] { --c: color-mix(in srgb, var(--powder) 56%, var(--clay-lit)); }
+[data-step="bronzer-contour"] { --c: color-mix(in srgb, var(--clay) 62%, var(--blazer)); }
+[data-step="blush"] { --c: color-mix(in srgb, var(--red) 46%, var(--powder)); }
+[data-step="highlighter"] { --c: color-mix(in srgb, var(--gold-hi) 72%, var(--powder)); }
+[data-step="setting-powder"] { --c: var(--powder); }
+[data-step="brows"] { --c: color-mix(in srgb, var(--blazer) 80%, var(--clay)); }
+[data-step="eyes"] { --c: color-mix(in srgb, var(--clay-deep) 55%, var(--gold-lo)); }
+[data-step="lips"] { --c: color-mix(in srgb, var(--red) 78%, var(--clay)); }
+[data-step="setting-spray"] { --c: color-mix(in srgb, var(--curtain) 20%, var(--powder)); }
+[data-step="body-glow"] { --c: var(--gold); }
+[data-step="hair"] { --c: color-mix(in srgb, var(--clay-deep) 64%, var(--umber)); }
+[data-step="tools"] { --c: var(--gold-lo); }
+
+/* ---------- the first screen ---------- */
+.p-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+/* a still of the real stage: this page's pan in the light, its pigment lifting */
+.p-plate { position: absolute; inset: 0; z-index: -1; background: var(--umber) 0 0 / cover no-repeat; }
+.p-plate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--umber) 92%, transparent) 0%, color-mix(in srgb, var(--umber) 50%, transparent) 30%, transparent 56%), radial-gradient(140% 110% at 30% 30%, transparent 50%, color-mix(in srgb, var(--umber) 55%, transparent) 100%); }
+.p-plate--learn { background-image: url(../assets/stage/pan-learn-1440.jpg); }
+.p-grains { position: absolute; left: 0; top: 0; width: 100%; z-index: 3; pointer-events: none; }
+.p-hero-in { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(24px, 5vw, 84px); align-items: end; padding: 104px 0 clamp(26px, 5vh, 52px); }
+.p-card { align-self: end; }
+.p-card .head { display: grid; gap: .8rem; }
+.p-card .w-shade { margin-left: -.03em; }
+.p-card .say { font-size: 1.02rem; line-height: 1.42; max-width: 36ch; }
+.p-card .w-fine { border-top-color: color-mix(in srgb, var(--powder) 32%, transparent); }
+.p-card .w-fine a { text-decoration: none; }
+.p-card .w-fine a:hover { text-decoration: underline; }
+.p-look { align-self: center; justify-self: end; width: min(100%, 41rem); display: grid; gap: .5rem; }
+.p-look figcaption { text-align: right; line-height: 1.4; }
+.p-look figcaption b { display: block; font-weight: var(--tw-strong); font-size: .9rem; letter-spacing: 0; }
+.p-look figcaption span { opacity: .74; }
+.p-label { justify-content: center; flex-wrap: nowrap; padding: 0 var(--pad) clamp(10px, 2.2vh, 22px); }
+.p-label a { opacity: .92; }   /* small type on a lit ground: the home page's .66 does not reach 4.5:1 here */
+.p-label .p-label-book { opacity: 1; color: var(--gold-hi); }
+.p-by-text .w-note, .p-class-text .w-note, .p-today-hi .p-event { opacity: 1; }
+.p-label a i { box-shadow: 0 0 0 1px color-mix(in srgb, var(--powder) 55%, transparent); }   /* a ring, so the dark shades show on the dark ground */
+
+/* ---------- sections: the same table, a little further along ---------- */
+.p-sec { position: relative; min-height: 96vh; min-height: 96svh; padding: clamp(64px, 10vh, 100px) 0 clamp(36px, 6vh, 64px); display: grid; align-items: center; box-shadow: 0 -40px 70px -34px color-mix(in srgb, var(--umber) 75%, transparent); }
+.p-sec > .w-wrap { min-width: 0; }
+.p-sec--short { min-height: 0; padding: clamp(48px, 8vh, 84px) 0; }
+.p-step-nav { display: flex; justify-content: space-between; gap: 1rem; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: .86rem; }
+
+/* ---------- learn ---------- */
+.p-ladder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(26px, 4.4vw, 70px); align-items: center; }
+.p-ladder-main { display: grid; gap: 1rem; }
+.p-ladder-main .w-lede { max-width: 46ch; font-size: 1rem; opacity: .88; }
+.p-ladder-main .w-stairs { margin-top: clamp(4px, 1.4vh, 16px); }
+.p-step, .p-inside-leaf, .p-fit-paper, .p-today-leaf, .p-guide-leaf { background: var(--powder); }   /* running text: no crease through the lines */
+.p-step { display: grid; gap: .85rem; align-content: start; min-height: 27rem; transform: rotate(.6deg); }
+.p-step-head { display: flex; gap: 1.1rem; align-items: flex-end; }
+.p-step-cover { width: 92px; flex: none; transform: rotate(-3deg); }
+.p-step-name { font: var(--dw) clamp(1.7rem, 2.5vw, 2.2rem)/1.08 var(--display); letter-spacing: var(--track-display); outline: 0; }
+.p-step-price { font: var(--dw) clamp(2.6rem, 3.8vw, 3.4rem)/1 var(--display); letter-spacing: var(--track-display); margin-top: .3rem; }
+.p-step-price small { font: var(--tw) .9rem/1 var(--sans); letter-spacing: 0; margin-right: .35em; color: var(--fg-soft); }
+.p-step-who { font-size: var(--t-label); letter-spacing: .03em; color: var(--fg-soft); margin-top: .3rem; }
+.p-step-credit { padding-top: .7rem; border-top: 1px solid var(--rule); }
+.p-step-credit b { font: var(--dw-strong) 1.15em/1 var(--display); }
+.p-step .p-acts { margin-top: .2rem; }
+.p-step .p-step-nav { margin-top: auto; }
+
+.p-teach { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(26px, 4.4vw, 70px); align-items: center; }
+.p-class { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 36px); align-items: center; }
+.p-class-media { position: relative; padding-bottom: 8%; }
+.p-class-loop { aspect-ratio: 4 / 5; box-shadow: var(--shadow-paper); }
+.p-class-print { position: absolute; left: -7%; bottom: 0; width: 38%; transform: rotate(-4deg); }
+.p-class-text { display: grid; gap: .7rem; justify-items: start; }
+.p-class-text .w-note { margin-bottom: -.3rem; }
+.p-ones { display: grid; gap: .8rem; padding-left: clamp(18px, 2.6vw, 40px); border-left: 1px solid var(--rule); }
+.p-ones-lede { opacity: .86; max-width: 42ch; }
+.p-one { max-width: none; gap: .55rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
+.p-one .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+.p-one > p:not(.w-fine) { font-size: .95rem; }
+.p-one .w-fine { max-width: none; padding-top: .55rem; }
+.p-one .w-fine b { font: var(--dw-strong) 1.15em/1 var(--display); }
+
+.p-guide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(26px, 4.4vw, 70px); align-items: center; }
+.p-guide > div:first-child { display: grid; gap: 1rem; justify-items: start; }
+.p-guide-leaf { display: grid; gap: .9rem; transform: rotate(-.6deg); }
+
+.p-filters { margin-top: .2rem; }
+.p-filters .chip span { background: color-mix(in srgb, var(--umber) 50%, transparent); }
+.p-filters .chip input:checked + span { background: var(--fg); }
+/* the gap between picks is twice the card's side padding, so each fold of the leaflet falls between two picks */
+.p-picks { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 0 calc(var(--kp) * 2); align-items: start; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.p-picks[data-n="1"] { --n: 1; } .p-picks[data-n="2"] { --n: 2; } .p-picks[data-n="3"] { --n: 3; }
+.p-picks[data-n="1"] .p-pick { max-width: 34rem; }
+.p-chip { display: inline-block; width: 15px; height: 10px; margin-right: .5em; vertical-align: -1px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 1px var(--gold-lo); }
+.p-pick { display: grid; gap: .35rem; align-content: start; }
+.p-pick .w-note { display: flex; justify-content: space-between; opacity: 1; color: var(--fg-soft); }
+.p-band { letter-spacing: .1em; }
+.p-pick-name { font: var(--dw-strong) 1.14rem/1.16 var(--display); letter-spacing: var(--track-display); }
+.p-pick-name span { display: block; font: var(--tw-strong) .78rem/1.3 var(--sans); letter-spacing: .03em; margin-bottom: .15rem; }
+.p-pick-note { font-size: .88rem; line-height: 1.42; }
+.p-pick .w-fine { color: var(--fg-soft); }
+.p-none { padding: 1.4rem 0; border-top: 1px solid var(--rule); color: var(--fg-soft); }
+
+/* ---------- today: made for a phone; on a desktop the greeting stays beside the leaflet ---------- */
+.p-today { min-height: 100vh; min-height: 100svh; overflow: visible; }
+.p-today-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(26px, 5vw, 84px); align-items: center; padding: 104px 0 clamp(26px, 5vh, 52px); }
+.p-today-hi { display: grid; gap: .9rem; justify-items: start; }
+.p-today-face { width: min(100%, 25rem); }
+.p-event { font-size: .95rem; }
+.p-blank { border-bottom: 1px dashed currentColor; padding: 0 .3em; }
+.p-today-leaf { padding-top: 6px; padding-bottom: 6px; }
+.p-today-leaf .w-fold:first-child { border-top: 0; }
+.p-today-leaf summary { font: var(--dw-strong) 1.3rem/1.15 var(--display); letter-spacing: var(--track-display); padding-top: 1rem; padding-bottom: 1rem; }
+.p-today-leaf .w-fold > summary::after { top: .9rem; }
+.p-fold-in { display: grid; gap: .8rem; }
+.p-fold-in > p:first-child { color: var(--fg-soft); font-size: .92rem; }
+.p-used > li { grid-template-columns: 5.6rem minmax(0, 1fr); align-items: baseline; padding: .55rem 0; }
+.p-used .w-note { opacity: 1; color: var(--fg-soft); }
+
+/* ---------- a guide: the object, what is inside, then who it is for with the slip and the questions ---------- */
+.p-hero--product .p-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); grid-template-rows: minmax(0, 1fr) auto; gap: clamp(16px, 3vh, 40px) clamp(24px, 5vw, 84px); align-items: center; padding-top: 96px; }
+.p-product-copy { display: grid; gap: .9rem; justify-items: start; align-self: center; }
+.p-product-copy .w-note a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.p-product-copy .w-h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); }
+.p-product-sub { font: var(--tw) 1.15rem/1.2 var(--display); letter-spacing: var(--track-display); opacity: .86; margin-top: -.3rem; }
+.p-product-copy .w-lede { max-width: 38ch; }
+.p-product-copy .w-fine { max-width: 30rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.p-product-copy .w-fine b { font-weight: var(--tw-strong); }
+.p-object { position: relative; justify-self: center; width: min(100%, 31rem, 72vh); padding: 0 17% 0 10%; }
+.p-object .w-swipe { position: absolute; inset: 16% -12% 8% -26%; aspect-ratio: auto; }
+.p-hero--product .w-claims { grid-column: 1 / -1; }
+
+.p-inside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(26px, 4.4vw, 70px); align-items: center; }
+.p-inside-deck { display: grid; gap: .8rem; }
+.p-inside-deck .w-deck { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); margin-top: .6rem; }
+.p-inside-deck .w-deck-stage { max-height: 62vh; max-width: calc(62vh * .77); }
+.p-inside-lede { opacity: .86; }
+.p-inside-leaf { display: grid; gap: .6rem; transform: rotate(.5deg); }
+.p-inside-leaf .w-note { margin-top: -.4rem; }
+.p-now { font-size: .92rem; }
+.p-inside-more > summary { cursor: pointer; font-weight: var(--tw-strong); padding: .5rem 0; }
+.p-inside-list li { padding: .4rem 0; border-top: 1px solid var(--rule); font-size: .88rem; line-height: 1.36; }
+.p-inside-list li:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 761px) { .p-inside-more > summary { display: none; } }
+
+.p-fit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(26px, 4.4vw, 70px); align-items: center; }
+.p-fit-who { display: grid; gap: .9rem; }
+.p-fit-lists { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem clamp(18px, 2.4vw, 36px); }
+.p-fit-lists h3 { font: var(--dw-strong) 1.08rem/1.2 var(--display); margin-bottom: .2rem; }
+.p-fit-lists li { position: relative; padding: .4rem 0 .4rem 1.3rem; border-top: 1px solid var(--rule); font-size: .92rem; line-height: 1.38; }
+.p-fit-lists li::before { position: absolute; left: 0; top: .32rem; font: var(--tw) 1.05rem/1.3 var(--display); }
+.p-yes li::before { content: '+'; } .p-no li::before { content: '\2212'; }
+/* who wrote it, or the room it comes from: a strip under the lists */
+.p-by { display: grid; grid-template-columns: clamp(110px, 11vw, 170px) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: center; margin-top: .6rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.p-by-print { transform: rotate(-2.4deg); }
+.p-by-loop { aspect-ratio: 4 / 5; box-shadow: var(--shadow-paper); }
+.p-by-text { display: grid; gap: .45rem; justify-items: start; }
+.p-by-text .w-note { margin-bottom: -.3rem; }
+.p-by-name { font-size: 2rem; font-weight: var(--dw); }
+.p-by-text > p:not(.w-note):not(.w-fine):not(.w-ingredients) { font-size: .92rem; }
+.p-by-bio { width: 100%; }
+.p-by-bio > summary { padding: .45rem 2rem .45rem 0; font-size: .92rem; }
+.p-by-bio > summary::after { top: .3rem; }
+.p-by-bio p { font-size: .92rem; line-height: 1.5; }
+/* one sheet: the sums and the buy button, then the questions */
+.p-fit-side { display: grid; gap: 1.1rem; }
+.p-fit-paper { display: grid; gap: 1.1rem; transform: rotate(.4deg); }
+.p-slip { background: none; box-shadow: none; padding: 0; -webkit-mask: none; mask: none; gap: .5rem; }
+.p-slip li { padding: .35rem 0; }
+.p-slip-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding-top: .3rem; }
+.p-slip-more { display: inline-flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .84rem; }
+.p-fit-paper .faq summary { padding-top: .55rem; padding-bottom: .55rem; font-size: .95rem; }
+.p-fit-paper .faq summary::after { top: .4rem; }
+.p-fit-paper .w-h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+.p-others { display: grid; gap: .3rem; }
+.p-others .w-note { opacity: .9; }
+.p-others .w-rows > li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: .9rem; padding: .5rem 0; }
+.p-other-cover { transform: rotate(-3deg); } .p-others li:nth-child(even) .p-other-cover { transform: rotate(2.4deg); }
+.p-other-cover .cover-fallback, .p-step-cover .cover-fallback { display: none; }   /* too small to typeset: the cover image or nothing */
+.p-other-name { font: var(--dw-strong) 1.08rem/1.15 var(--display); letter-spacing: var(--track-display); text-decoration: none; display: block; }
+.p-other-name:hover { text-decoration: underline; }
+
+/* ---------- the footer: the rest of the leaflet and the back of the box ---------- */
+.p-foot { position: relative; padding: clamp(40px, 6vh, 64px) 0 26px; box-shadow: 0 -40px 70px -34px color-mix(in srgb, var(--umber) 75%, transparent); }
+.p-foot-folds { display: grid; gap: 0 clamp(20px, 3vw, 44px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; margin-bottom: clamp(28px, 5vh, 48px); }
+.p-foot-folds .w-leaflet { margin-top: 12px; }
+.p-foot .w-foot-top { grid-template-columns: 1.1fr 1fr 1fr auto; align-items: start; }
+.p-foot .w-foot-base { margin-top: 26px; }
+
+/* concept notes: keep the labels inside the page, and give the marked rows room */
+html.concept-notes main { overflow-x: clip; }
+html.concept-notes .p-card .w-fine, html.concept-notes .p-step-credit { padding-bottom: 1.6rem; }
+
+/* ---------- short, wide windows ---------- */
+@media (min-width: 761px) and (max-height: 720px) {
+  .p-sec { min-height: 0; padding: 76px 0 30px; }
+  .p-sec--short { padding: 40px 0 34px; }
+  .p-hero-in { padding-top: 76px; padding-bottom: 14px; gap: 14px clamp(24px, 4vw, 60px); }
+  .p-card .w-shade { font-size: clamp(2.4rem, 4.4vw, 3.6rem); }
+  .p-card .head { gap: .4rem; } .p-card.w-shadecard { gap: .55rem; }
+  .p-card .say { font-size: .95rem; }
+  .p-look { width: min(100%, 31rem); }
+  .p-hero--product .p-hero-in { padding-top: 72px; }
+  .p-product-copy { gap: .55rem; }
+  .p-product-copy .w-h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+  .p-product-copy .w-lede { font-size: 1rem; }
+  .p-hero--product .w-claims p { display: none; }
+  .p-hero--product .w-claims li { padding-top: .5rem; }
+  .p-today-in { padding-top: 76px; align-items: start; }
+  .p-today-face { width: min(100%, 17rem); }
+  .p-step { min-height: 0; }
+  .p-foot { padding-top: 30px; }
+  /* the title sits where the plate is brightest in a short window: let the light fall off sooner */
+  .p-hero--plate .p-plate::after { background: linear-gradient(to bottom, color-mix(in srgb, var(--umber) 20%, transparent) 0, color-mix(in srgb, var(--umber) 86%, transparent) 150px, var(--umber) 340px); }
+  .p-inside { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); }
+  .p-inside-list { columns: 2; column-gap: 28px; }
+  .p-inside-list li { break-inside: avoid; font-size: .84rem; }
+  .p-inside-list li:last-child { border-bottom: 0; }
+  .p-inside-deck .w-deck-stage { max-height: 58vh; max-width: calc(58vh * .77); }
+  .p-class-loop { max-height: 64vh; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .p-hero { min-height: 0; }
+  .p-hero--plate { min-height: 100svh; }
+  .p-plate { background-size: 100% auto; }
+  .p-plate::after { background: linear-gradient(to bottom, transparent 0, transparent 22vh, var(--umber) 46vh); }
+  .p-plate--learn { background-image: url(../assets/stage/pan-learn-390.jpg); }
+  .p-hero-in, .p-hero--product .p-hero-in { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0 0 26px; }
+  .p-hero--plate .p-hero-in { padding-top: 29vh; align-content: end; }
+  .p-card .head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+  .p-card .w-shade { font-size: clamp(2.5rem, 12vw, 3.3rem); }
+  .p-card .say { font-size: .98rem; }
+  .p-look { width: 100%; }
+  .p-hero--plate .p-look { order: -1; width: 82%; justify-self: end; margin-bottom: -8px; }
+  .p-look figcaption span { display: none; }
+  .p-label { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 18px; padding: 0 20px max(8px, env(safe-area-inset-bottom));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); }
+  .p-label::-webkit-scrollbar { display: none; }
+  .p-label a { padding: .9em 0; }
+
+  .p-sec { min-height: 0; padding: 52px 0 40px; }
+  .p-sec--short { padding: 44px 0 40px; }
+  .p-ladder, .p-teach, .p-class, .p-guide, .p-inside, .p-fit, .p-foot-folds { grid-template-columns: minmax(0, 1fr); }
+  .p-step { min-height: 0; transform: none; }
+  .p-step-cover { width: 70px; }
+  .p-class { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .p-class-print { display: none; }
+  .p-class-media { padding-bottom: 0; }
+  .p-ones { padding-left: 0; border-left: 0; }
+  .p-guide-leaf, .p-inside-leaf { transform: none; }
+  .p-guide-leaf .signup-row { grid-template-columns: 1fr; }
+
+  .p-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--pad) * -1); padding-right: var(--pad); }
+  .p-filters::-webkit-scrollbar { display: none; }
+  .p-filters legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .p-filters .chip { flex: none; }
+  .p-picks, .p-picks[data-n] { --n: 1; gap: 0; }
+  .p-pick + .p-pick { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+
+  .p-today { min-height: 0; }
+  .p-today-in { grid-template-columns: minmax(0, 1fr); padding-top: 76px; gap: 24px; align-items: start; }
+  .p-today-face { width: 78%; }
+  .p-today-hi .w-h1 { font-size: 2.5rem; }
+
+  .p-hero--product .p-hero-in { padding-top: 78px; gap: 16px; }
+  .p-object { order: -1; width: 54%; justify-self: start; padding: 2% 14% 2% 6%; margin-left: 8%; }
+  .p-product-copy { gap: .7rem; }
+  .p-product-copy .w-h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .w-claims p { display: none; }
+  .w-claims h3 { font-size: 1rem; }
+  .p-inside-deck .w-deck { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .p-inside-deck .w-deck-stage { margin: 2% 14% 4% 2%; }
+  .p-inside-deck .w-deck-pick { grid-template-columns: 1fr; gap: 0; font-size: .84rem; padding: .5rem 0; }
+  .p-fit-lists { grid-template-columns: minmax(0, 1fr); }
+  .p-fit-paper { transform: none; }
+  .p-by { grid-template-columns: 96px minmax(0, 1fr); }
+  .p-others .w-rows > li { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .p-foot .w-foot-top { grid-template-columns: 1fr 1fr; gap: 20px; }
+}

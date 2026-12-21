@@ -1,0 +1,350 @@
+/* The home page: the pinned stage, the type that arrives around it, and the layout of the
+   still sections. Tokens and components are in world.css.
+   The whole page is short on purpose: the stage opens with a small scroll and is then explored
+   by touching the pans, and each still section fits one screen on a desktop. */
+
+/* ---------- the stage ---------- */
+.stage { position: fixed; inset: 0; z-index: 0; background: radial-gradient(120% 90% at 42% 38%, var(--clay) 0%, var(--clay-deep) 48%, var(--ground-edge) 100%); }
+/* The still is a capture of the live scene's own first frame. The camera sizes the compact by the height of the window and places it
+   66% across, so the still is fitted by height and pinned at 66%: it lands on the live compact exactly at any window shape.
+   The hand-over is a cut on the frame the canvas first presents, never a fade, so there are never two compacts. */
+.stage-poster { position: absolute; inset: 0; background: 66% 50% / auto 100% no-repeat url(../assets/stage/closed-wide.jpg); }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+.gl-ready #stage { visibility: visible; }
+.gl-ready .stage-poster { display: none; }
+/* light falls off toward the edges of the backdrop, and the type sits in the falloff */
+.stage-veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(35, 19, 12, .6) 0%, rgba(35, 19, 12, .16) 26%, rgba(35, 19, 12, 0) 44%), radial-gradient(140% 110% at 50% 46%, rgba(35, 19, 12, 0) 52%, rgba(35, 19, 12, .5) 100%); }
+
+.stage-label { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; justify-content: center; padding: 0 var(--pad) clamp(10px, 2.2vh, 22px); }
+.stage-label .lb-book { opacity: 1; color: var(--gold-hi); }
+
+main { position: relative; z-index: 5; pointer-events: none; }
+main a, main button, main label, main input, main select, main textarea, main summary { pointer-events: auto; }
+
+/* the stage section is one screen, plus the short scroll that opens the compact */
+.s { position: relative; z-index: 1; height: 150vh; height: 150svh; }
+.cap {
+  position: fixed; left: var(--pad); bottom: clamp(64px, 11vh, 110px); width: min(27rem, 38vw);
+  opacity: 0; transform: translateY(10px); visibility: hidden;
+  transition: opacity .55s var(--ease), transform .7s var(--ease), visibility 0s .55s;
+}
+.scene.on .cap { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.cap-intro { bottom: auto; top: 50%; transform: translateY(calc(-50% + 10px)); width: min(30rem, 40vw); }
+.scene.on .cap-intro { transform: translateY(-50%); }
+.cap-intro .w-h1 { max-width: 11ch; }
+.cap-intro .w-lede { margin-top: 1.3rem; max-width: 30ch; }
+.cap-intro .w-note { margin-top: 1.6rem; opacity: 1; } .cap-intro .w-note .linkbtn { font-weight: 600; }
+.cap-open { text-align: center; left: 50%; width: min(34rem, 86vw); margin-left: max(-17rem, -43vw); bottom: clamp(58px, 8.5vh, 90px); }
+.cap-open .w-h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-weight: var(--dw); }
+.cap-open .w-note { margin-top: .6rem; }
+
+.cap .w-shade { outline: 0; }
+/* a pan's type arrives in the order things happen: the name with the pigment, the rest once the picture is down */
+.scene.s-pan .say, .scene.s-pan .cap .w-fine, .scene.s-pan .acts { opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.scene.s-pan.detail .say, .scene.s-pan.detail .cap .w-fine, .scene.s-pan.detail .acts { opacity: 1; transform: none; }
+.scene.s-pan:not(.detail) .acts { pointer-events: none; visibility: hidden; }
+.s-mirror .look { background: color-mix(in srgb, var(--ink) 80%, transparent); padding: .55rem .75rem; border-radius: 3px; }
+.cap .w-note { margin-top: .8rem; }
+.cap .say { margin-top: .8rem; font-size: 1.02rem; line-height: 1.42; max-width: 34ch; }
+.cap .w-fine { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid rgba(244, 230, 214, .32); max-width: 25.5rem; }
+.cap .w-fine .linkbtn { font-weight: 600; }
+.cap .acts { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-top: 1.1rem; }
+.cap .acts .w-link { font-size: .86rem; }
+.s-mirror .cap { width: min(19rem, 23vw); }
+
+/* the swatch is a window; this is its hit area and its caption */
+.swatch { position: fixed; padding: 0; border: 0; background: none; color: inherit; opacity: 0; visibility: hidden; border-radius: 30px; -webkit-tap-highlight-color: transparent; }
+.look { position: fixed; text-align: right; font-size: var(--t-fine); line-height: 1.4; font-stretch: var(--stretch-fine); letter-spacing: .03em; opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s .5s; }
+.look b { font-weight: 500; display: block; font-size: .9rem; font-stretch: var(--stretch-ui); letter-spacing: 0; }
+.look span { opacity: .74; }
+.scene.on.swept .look, .scene.on.swept .swatch { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* booking: the leaflet folded into the box */
+.s-book .w-leaflet {
+  position: fixed; right: var(--pad); top: 50%; width: min(26rem, 42vw); transform: translateY(-46%) rotate(1.2deg); transform-origin: 60% 40%;
+  opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s .6s;
+}
+.s-book .w-leaflet { max-height: calc(100vh - 136px); max-height: calc(100svh - 136px); overflow: auto; }
+.s-book.on .w-leaflet { opacity: 1; visibility: visible; transform: translateY(-50%) rotate(-1.4deg); transition-delay: 0s; }
+.s-book .w-h2 { font-size: clamp(1.9rem, 2.6vw, 2.5rem); font-weight: var(--dw); outline: 0; }
+.s-book .w-note { margin-bottom: .9rem; }
+.s-book .w-steps li > p { margin: 0 0 .5rem; font-size: .92rem; font-weight: 500; color: var(--fg); }
+.s-book .sum { font-size: var(--t-fine); line-height: 1.42; font-stretch: var(--stretch-fine); letter-spacing: .02em; font-weight: 400; color: var(--fg-soft); }
+.s-book .also { margin-top: .8rem; opacity: .85; }
+
+/* ---------- still sections: the same table, a little further along. Each is one screen. ---------- */
+.still { position: relative; z-index: 2; pointer-events: auto; min-height: 96vh; min-height: 96svh; padding: clamp(64px, 10vh, 100px) 0 clamp(36px, 6vh, 64px); display: grid; align-items: center;
+ }
+/* the edge of a sheet laid over the stage: a painted gradient, not a blurred shadow (a wide blur cost frames at the start of the scroll) */
+.still::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 44px; pointer-events: none; background: linear-gradient(to top, rgba(10, 4, 1, .5), rgba(10, 4, 1, .16) 45%, rgba(10, 4, 1, 0)); }
+.still > .w-wrap { min-width: 0; }
+footer.still { min-height: 0; padding: clamp(40px, 6vh, 64px) 0 26px; }
+
+/* a photographic print lying on the table */
+.w-print { background: #fbf4ea; padding: 8px 8px 10px; box-shadow: var(--shadow-paper); color: var(--umber); }
+
+.about { display: grid; gap: clamp(22px, 3.4vw, 56px); align-items: center; grid-template-columns: minmax(0, 3.1fr) minmax(0, 5fr) minmax(0, 4.4fr); }
+.about-photo { transform: rotate(-2.2deg); }
+.about-text { display: grid; gap: .9rem; justify-items: start; }
+.about-text .w-shade { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.about-bio { font-size: 1rem; line-height: 1.5; }
+.about-bio b { display: block; font: var(--dw) var(--t-h3)/1.15 var(--display); margin-bottom: .4rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .88rem; align-items: baseline; }
+.about-links small { font-size: var(--t-fine); font-stretch: var(--stretch-fine); opacity: .96; }
+.class { display: grid; gap: 1.2rem; padding-left: clamp(18px, 2.6vw, 40px); border-left: 1px solid var(--rule); }
+.class-media { position: relative; }
+.class-wide { width: 78%; aspect-ratio: 4 / 5; box-shadow: var(--shadow-paper); }
+.class-table { position: absolute; right: 0; bottom: -6%; width: 34%; transform: rotate(4deg); }
+.class-text { display: grid; gap: .6rem; justify-items: start; }
+.class-text .w-note { margin-bottom: -.3rem; }
+
+.still-weddings { min-height: 0; padding: clamp(56px, 9vh, 96px) 0; }
+.wed { display: grid; gap: clamp(26px, 5vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.wed-text { display: grid; gap: 1.2rem; justify-items: start; }
+.wed-text .acts { display: flex; flex-wrap: wrap; gap: .7rem; }
+.wed-steps { transform: rotate(-.7deg); }
+.wed-steps .wsteps li { padding: .5rem 0 .55rem 2rem; }
+
+.guides { display: grid; gap: clamp(26px, 4.4vw, 70px); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+.guides-main { display: grid; gap: .9rem; justify-items: start; }
+.guides-main .w-lede { font-size: 1rem; max-width: 46ch; opacity: .88; }
+.shelf { display: grid; width: 100%; margin-top: .4rem; }
+.shelf li { display: grid; grid-template-columns: clamp(58px, 6vw, 84px) minmax(0, 1fr) auto; gap: clamp(14px, 2vw, 26px); align-items: center; padding: .85rem 0; border-top: 1px solid var(--rule); }
+.shelf li:last-child { border-bottom: 1px solid var(--rule); }
+.shelf li:nth-child(odd) .cover { transform: rotate(-3deg); } .shelf li:nth-child(even) .cover { transform: rotate(2.4deg); }
+.shelf li:hover .cover { transform: rotate(0) scale(1.06); }
+.shelf .cover { transition: transform .35s var(--ease); }
+.shelf h3 { font: var(--dw-strong) 1.3rem/1.1 var(--display); }
+.shelf p.blurb { font-size: .9rem; max-width: 44ch; margin-top: .2rem; }
+.shelf .w-fine { margin-top: .25rem; color: var(--fg-soft); }
+.shelf .acts { display: grid; gap: .45rem; justify-items: end; text-align: right; }
+.shelf .acts .w-link { font-size: .8rem; }
+.sample { transform: rotate(.8deg); display: grid; gap: .9rem; }
+.sample .signup-row { grid-template-columns: 1fr; }
+
+.foot-folds { display: grid; gap: 0 clamp(20px, 3vw, 44px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; margin-bottom: clamp(28px, 5vh, 48px); }
+.foot-folds .w-leaflet { margin-top: 12px; }
+.w-foot .w-foot-top { grid-template-columns: 1.1fr 1fr 1fr auto; align-items: start; }
+.w-foot .w-foot-base { margin-top: 26px; }
+
+/* ---------- phones: the palette stands portrait, the swatch runs down the screen ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .stage-poster { background-image: url(../assets/stage/closed-tall.jpg); background-position: 53% 50%; }
+  .stage-label { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 18px; padding: 0 20px max(8px, env(safe-area-inset-bottom));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); }
+  .stage-label::-webkit-scrollbar { display: none; }
+  .stage-label a { padding: .9em 0; }
+  .cap, .s-mirror .cap { left: 22px; right: 22px; width: auto; bottom: 58px; }
+  .cap-intro { top: auto; bottom: 74px; transform: translateY(10px); width: auto; }
+  .scene.on .cap-intro { transform: none; }
+  .cap-intro .w-lede { font-size: .98rem; margin-top: .9rem; } .cap-intro .w-note { margin-top: .9rem; }
+  .cap-open { left: 22px; margin-left: 0; text-align: left; bottom: 66px; }
+  .cap .w-shade { font-size: clamp(2.3rem, 11vw, 3.1rem); }
+  .cap .head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+  .cap .w-note { margin: 0; }
+  .s-pan .say { display: none; }
+  .cap .w-fine { margin-top: .55rem; padding-top: .55rem; font-size: .74rem; }
+  .cap .acts { margin-top: .7rem; }
+  .look { font-size: .72rem; } .look span { display: none; }
+  .s-book .w-leaflet { left: 14px; right: 14px; width: auto; top: auto; bottom: 52px; padding: 16px 18px 14px; transform: translateY(14px) rotate(.6deg); }
+  .s-book.on .w-leaflet { transform: rotate(-.5deg); }
+  .s-book .w-h2 { font-size: 1.7rem; } .s-book .w-note { margin-bottom: .5rem; }
+  .s-book .w-steps > li { padding: .5rem 0 .55rem 1.6rem; }
+  .s-book .also { display: none; }
+
+  .still { min-height: 0; padding: 54px 0 40px; }
+  .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px 18px; align-items: start; }
+  .about-text { grid-column: 1 / -1; grid-row: 2; }
+  .about-photo { grid-row: 1; }
+  .about .class { grid-column: 2; grid-row: 1; border: 0; padding: 0; gap: .7rem; align-self: end; }
+  .about .class-media { display: none; }
+  .about-bio { font-size: .95rem; }
+  .wed, .guides, .foot-folds { grid-template-columns: minmax(0, 1fr); }
+  .shelf li { grid-template-columns: 54px minmax(0, 1fr); }
+  .shelf .acts { grid-column: 2; display: flex; justify-items: start; align-items: center; gap: 1rem; text-align: left; }
+  .shelf p.blurb { display: none; }
+  .w-foot .w-foot-top { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+/* ---------- no WebGL: the same world, laid flat ---------- */
+.flat .stage { position: absolute; height: 100vh; height: 100svh; }
+.flat #stage { display: none; }
+.flat .stage-label { position: relative; z-index: 3; flex-wrap: wrap; justify-content: flex-start; gap: 4px 26px; padding: 14px var(--pad); background: var(--umber); pointer-events: auto; -webkit-mask-image: none; mask-image: none; }
+.flat .scene.s-pan, .flat .scene.s-book { display: none; }
+.flat .scene.s-pan.cur, .flat .scene.s-book.cur { display: grid; min-height: 64vh; }
+.flat .stage-poster { opacity: 1; }
+.flat .s { height: auto; pointer-events: auto; }
+.flat .scene { padding: clamp(40px, 8vh, 80px) var(--pad); display: grid; gap: clamp(20px, 4vw, 60px); align-items: center; }
+.flat .scene[data-scene="intro"] { min-height: 100vh; min-height: 100svh; align-content: center; }
+.flat .scene.s-pan, .flat .scene.s-book { background: var(--grain), radial-gradient(120% 100% at 30% 0%, var(--case-lit) 0%, var(--blazer) 46%, var(--case-deep) 100%); position: relative; z-index: 2; }
+.flat .cap, .flat .s-book .w-leaflet, .flat .look { position: static; opacity: 1; visibility: visible; transform: none; margin: 0; }
+.flat .cap { width: auto; }
+.flat .cap-intro .w-note, .flat .scene[data-scene="open"], .flat .swatch { display: none; }
+.flat .scene.s-pan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.flat .flat-swatch { grid-column: 2; grid-row: 1 / span 2; width: 100%; max-height: 62vh; aspect-ratio: 6 / 5; object-fit: cover; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: var(--c); }
+.flat .look { text-align: left; grid-column: 1; }
+.flat .s-book .w-leaflet { width: min(26rem, 100%); justify-self: center; transform: rotate(-1deg); }
+@media (max-width: 760px) {
+  .flat .scene.s-pan { grid-template-columns: 1fr; }
+  .flat .flat-swatch { grid-column: 1; grid-row: auto; }
+  .flat .s-pan .say { display: block; }
+}
+
+/* ---------- short, wide windows (a browser that is not full height): the same page, drawn tighter ---------- */
+@media (max-height: 700px) and (min-width: 761px) {
+  :root { --t-h1: clamp(2.1rem, 3.6vw, 3.1rem); --t-h2: clamp(1.8rem, 3vw, 2.5rem); --t-shade: clamp(2.3rem, 4.4vw, 3.6rem); --t-lede: 1.02rem; }
+  .cap { bottom: 52px; }
+  .cap .say { margin-top: .5rem; font-size: .95rem; }
+  .cap .w-fine { margin-top: .6rem; padding-top: .55rem; }
+  .cap .acts { margin-top: .7rem; }
+  .s-book .w-leaflet { padding: 12px 22px; top: calc(50% + 8px); width: min(34rem, 50vw); }
+  .s-book .w-steps > li > p { margin-bottom: .3rem; }
+  .s-book .w-h2 { font-size: 1.6rem; } .s-book .w-note { display: none; }
+  .s-book .chip span { min-height: 30px; padding: .35em .7em; }
+  .s-book .w-steps > li { padding: .45rem 0 .5rem 2rem; }
+  .s-book .also { display: none; }
+  .still { padding: 58px 0 24px; min-height: 92vh; min-height: 92svh; }
+  footer.still { min-height: 0; padding: 26px 0 18px; }
+  .foot-folds { margin-bottom: 18px; }
+  .w-foot .w-foot-base { margin-top: 14px; padding-top: 12px; }
+  .about-photo { max-width: 15rem; justify-self: center; }
+  .about-bio { font-size: .93rem; line-height: 1.45; }
+  .class-wide { width: 62%; }
+  .shelf li { padding: .55rem 0; }
+  .shelf p.blurb { display: none; }
+  .sample { gap: .6rem; padding: 18px 24px; }
+  .still-weddings { padding: 40px 0; }
+}
+
+/* ==========================================================================
+   The page as a sequence: every section has its own moving picture, drawn by the stage's engine
+   into a small canvas (.gfx), and ends with the way on to the next. (Later rules; they adjust the layouts above.)
+   ========================================================================== */
+.s { height: 142vh; height: 142svh; }
+.stage-veil { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) calc(var(--veil) * 105%), transparent) 0%, color-mix(in srgb, var(--ink) calc(var(--veil) * 60%), transparent) 26%, transparent 54%), linear-gradient(to top, color-mix(in srgb, var(--ink) calc(var(--veil) * 100%), transparent) 0%, color-mix(in srgb, var(--ink) calc(var(--veil) * 28%), transparent) 26%, transparent 44%), radial-gradient(140% 110% at 50% 46%, transparent 52%, color-mix(in srgb, var(--ink) calc(var(--veil) * 82%), transparent) 100%); }
+.cap, .look { color: var(--paper); }
+.cap.cap-intro, .cap.cap-open { color: var(--g-fg); }
+.stage-label { color: var(--g-fg); } html.is-dim .stage-label { color: var(--paper); }
+.w-top.is-leaflet nav a:not(.w-btn) { opacity: 0; pointer-events: none; }      /* the leaflet lies under the links: they step aside for it */
+html[data-palette]:not([data-palette="clay"]) .stage-poster { background-image: none; }      /* the still is a photograph of the clay palette */
+.scene.s-pan:not(.on) .cap { transition-duration: .16s, .16s, 0s; transition-delay: 0s, 0s, .16s; }      /* the old name is gone before the next arrives */
+.cap .onward { margin-top: .9rem; font-size: var(--t-label); opacity: 0; transition: opacity .45s var(--ease) .2s; }
+.scene.s-pan.detail .onward { opacity: .9; }
+.cap .onward .linkbtn, .next { display: inline-flex; align-items: center; gap: .6em; text-decoration: none; }
+.cap .onward i, .next i, .trail i { width: 11px; height: 8px; border-radius: 2px; background: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--paper) 60%, transparent); flex: none; }
+
+/* the picture windows */
+.gfx-wrap { position: relative; }
+.gfx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.gfx.is-live { opacity: 1; }
+.gfx.is-live ~ .gfx-still { opacity: 0; }
+.gfx-still { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+
+.still { min-height: 90vh; min-height: 90svh; padding: clamp(60px, 9vh, 96px) 0 clamp(44px, 7vh, 70px); }
+/* the way on: a line at the foot of each section, in the next section's pigment, with a thread running down to it */
+.next { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: var(--t-label); letter-spacing: var(--track-note); color: var(--fg); opacity: .92; padding: .5em .2em; }
+.next::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 26px; background: linear-gradient(var(--c), transparent); }
+.next:hover { opacity: 1; text-decoration: underline; }
+/* the thread down the edge: five stops */
+.trail { position: fixed; z-index: 20; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 14px; justify-items: end; font-size: 11px; letter-spacing: .03em; color: var(--paper); mix-blend-mode: difference; }
+.trail::before { content: ''; position: absolute; right: 5px; top: 6px; bottom: 6px; width: 1px; background: currentColor; opacity: .35; }
+.trail a { position: relative; display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 8px; text-decoration: none; }
+.trail span { opacity: 0; transform: translateX(4px); transition: opacity .2s, transform .2s; }
+.trail a:hover span, .trail a:focus-visible span, .trail a[aria-current="true"] span { opacity: .9; transform: none; }
+.trail i { width: 11px; height: 11px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.trail a[aria-current="true"] i, .trail a.is-done i { background: currentColor; }
+
+/* Muznah, and the class */
+.about { grid-template-columns: minmax(0, 3.6fr) minmax(0, 4.6fr) minmax(0, 4.2fr); }
+.about-photo { transform: none; aspect-ratio: 4 / 5; }
+.about-photo .gfx { inset: -12% -14%; width: 128%; height: 124%; }
+.class { border-left: 0; padding-left: 0; gap: .9rem; }
+.class-clip { aspect-ratio: 5 / 4; }
+.class-clip .gfx { inset: -8% -10%; width: 120%; height: 116%; }
+.class-clip .w-loop-toggle { left: 6px; top: 6px; }
+/* weddings: the jhumkas lead */
+.wed { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.wed-gfx { aspect-ratio: 5 / 4; }
+.wed-gfx .gfx-still { opacity: 0; }
+.flat .wed-gfx .gfx-still, .wed-gfx .gfx:not(.is-live) ~ .gfx-still { opacity: 1; }
+.wed-fold { width: 100%; margin-top: .4rem; }
+.wed-fold .w-leaflet { margin-top: 10px; }
+.still-weddings { min-height: 0; padding: clamp(60px, 9vh, 96px) 0 clamp(56px, 8vh, 80px); }
+/* the guides: three books that open */
+.guides { align-items: center; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr); }
+.books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 40px); width: 100%; margin: .6rem 0 .2rem; perspective: 1400px; }
+.books li { display: grid; gap: .55rem; justify-items: start; align-content: start; }
+.book { position: relative; width: min(100%, 12.5rem); aspect-ratio: 4 / 5; padding: 0; border: 0; background: none; transform-style: preserve-3d; transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -14deg)); transition: transform .5s var(--ease); margin: 0 0 .6rem 8%; }
+.book img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; }
+.book-cover { transform: translateZ(14px); transform-origin: 0 50%; transition: transform .6s var(--ease); box-shadow: 0 22px 30px -16px rgba(0, 0, 0, .7), inset 3px 0 0 rgba(255, 255, 255, .22), inset 6px 0 8px -4px rgba(0, 0, 0, .35); }
+.book-page { transform: translateZ(calc(var(--n) * 4px)) translateX(calc(var(--n) * 2px)); transform-origin: 0 100%; transition: transform .6s var(--ease); box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); background: #fff; }
+.book:hover .book-cover, .book:focus-visible .book-cover, .book[aria-pressed="true"] .book-cover { transform: translateZ(14px) rotateY(-38deg); }
+.book:hover .book-page, .book:focus-visible .book-page, .book[aria-pressed="true"] .book-page { transform: translateZ(calc(var(--n) * 4px)) translateX(calc((4 - var(--n)) * 13%)) rotateZ(calc((4 - var(--n)) * 3.2deg)); }
+.books h3 { font: var(--dw-strong) 1.15rem/1.15 var(--display); }
+.books .w-fine { color: var(--fg-soft); max-width: 24ch; }
+.books .acts { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+.books .acts .w-link { font-size: .8rem; }
+.guides-foot { font-size: .9rem; opacity: .92; margin-top: .4rem; }
+.sample { gap: .6rem; }
+.sample-gfx { height: 96px; margin: -6px 0 2px; }
+/* the small print, then the last screen */
+footer.still { min-height: 0; padding: 30px 0 22px; }
+.foot-folds { margin-bottom: 16px; }
+.foot-line { display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: center; font-size: .88rem; }
+.foot-line ul { display: flex; gap: 6px 20px; flex-wrap: wrap; } .foot-line li span { display: none; } .foot-line a { text-decoration: none; } .foot-line a:hover { text-decoration: underline; }
+.foot-line .switch { margin-left: auto; }
+.foot-note { margin-top: 10px; opacity: .9; }
+.s-end { position: relative; z-index: 1; height: 74vh; height: 74svh; pointer-events: none; }
+.cap-end { position: absolute; left: 0; right: 0; bottom: clamp(26px, 7vh, 64px); display: grid; gap: 1rem; justify-items: center; text-align: center; color: var(--g-fg); opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.s-end.on .cap-end, .flat .cap-end { opacity: 1; transform: none; }
+.cap-end .acts { display: grid; gap: .7rem; justify-items: center; }
+.w-btn--big { font-size: 1.1rem; padding: 1em 2.2em .95em; }
+.s-end ~ * { display: none; }
+
+@media (max-height: 700px) and (min-width: 761px) {
+  .s { height: 138vh; height: 138svh; }
+  .still { min-height: 88vh; min-height: 88svh; padding: 56px 0 40px; }
+  .still-weddings { min-height: 0; padding: 50px 0 46px; }
+  .wed-gfx { aspect-ratio: 16 / 10; max-height: 46vh; }
+  .book { width: min(100%, 9rem); }
+  .books .w-fine { display: none; }
+  .about-photo { max-width: 13.5rem; }
+  .class-clip { max-height: 36vh; }
+  footer.still { padding: 20px 0 14px; }
+  .foot-folds { margin-bottom: 8px; } .foot-note { display: none; }
+  .s-end { height: 70vh; height: 70svh; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .trail { right: 6px; gap: 12px; } .trail span { display: none; }
+  .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .about .class { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 16px; }
+  .about .class-clip { display: block; }
+  .about-photo { grid-row: 1; grid-column: 1; }
+  .about-text { grid-column: 1 / -1; grid-row: 2; }
+  .about-text .w-shade { position: absolute; left: 44%; top: 70px; }
+  .still-about { padding-top: 60px; }
+  .about-bio { font-size: .92rem; }
+  .wed { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .guides { grid-template-columns: minmax(0, 1fr); }
+  .sample { transform: none; }
+  .wed-gfx { aspect-ratio: 16 / 10; }
+  .books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .books .w-fine, .books .acts .w-link { display: none; }
+  .books h3 { font-size: .92rem; }
+  .books .w-btn { padding: .7em .8em; font-size: .78rem; }
+  .book { margin-left: 4%; }
+  .guides-main .w-h2 { font-size: 1.9rem; }
+  .sample-gfx { height: 76px; }
+  .foot-line .switch { margin-left: 0; }
+  .s-end { height: 72vh; height: 72svh; }
+}
+.flat .s-end { height: auto; padding: 60px 0; pointer-events: auto; background: var(--ground); position: relative; z-index: 2; } .flat .cap-end { position: static; }
+.flat .gfx { display: none; }
+.flat .trail { display: none; }
+@media (prefers-reduced-motion: reduce) { .book, .book-cover, .book-page { transition: none; } }
+
+html.is-end .stage-label { opacity: 0; pointer-events: none; }      /* the last screen is only the compact and the way to book */
+
+/* the picture windows overhang their boxes; nothing may widen the page */
+.still { overflow-x: clip; }

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Muses by Muz: the three styles.
+   <html data-style="signature | softglam | editorial">
+
+   Each style sets raw colours, type and shape. Three "surfaces" then turn the
+   raw colours into working pairs, so any component placed on any surface in
+   any style keeps its contrast:
+     .s-ground   the page ground
+     .s-ground2  the second ground (announcement bar, footer, darker bands)
+     .s-paper    panels, forms, dialogs
+   Components only ever read the surface variables (--bg, --fg, --fg-soft,
+   --rule, --book-bg, --book-fg, --price, --field-*).
+
+   Contrast (WCAG AA) was checked for every text/ground pair; ratios are noted.
+   ========================================================================== */
+
+:root {
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --g: clamp(14px, 2vw, 24px);                 /* grid gap */
+  --sec: clamp(72px, 10vw, 136px);             /* section spacing */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --focus: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   SIGNATURE: her Signature Bride posters. The page is drenched in clay.
+   Clay is #8C583A, a shade deeper than the poster's #935E3F, so almond body
+   text passes AA on it (4.78 against 4.36).
+   -------------------------------------------------------------------------- */
+:root,
+[data-style="signature"] {
+  --ground: #8C583A;
+  --ground2: #432C1E;
+  --paper: #F3E6D3;
+  --ink-on-ground: #F3E6D3;      /* 4.78 on clay */
+  --ink-on-ground2: #F3E6D3;     /* 10.5 on espresso */
+  --ink-on-paper: #2A1A12;       /* 13.6 on almond */
+  --soft-on-ground: #F3E6D3;
+  --soft-on-ground2: #E0CBB2;    /* 8.2 */
+  --soft-on-paper: #5E4032;      /* 7.6 */
+  --accent: #C90042;             /* dupatta pink */
+  --on-accent: #FFD9E4;          /* 4.58 on pink */
+
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display-weight: 400;
+  --display-style: normal;
+  --display-case: none;
+  --display-track: -0.02em;
+  --display-lead: 1.02;
+  --h2-style: italic;
+  --h2-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  --h3-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  --text-size: 1.0625rem;
+
+  --r-photo: 999px 999px 0 0;    /* arched tops */
+  --r-btn: 0px;
+  --r-panel: 0px;
+  --r-chip: 0px;
+  --rule-w: 1px;
+  --btn-case: none;
+  --btn-track: 0;
+  --btn-weight: 600;
+}
+[data-style="signature"] .s-ground,
+:root:not([data-style]) .s-ground {
+  --bg: var(--ground); --fg: var(--ink-on-ground); --fg-soft: var(--soft-on-ground);
+  --rule: rgba(243, 230, 211, .42);
+  --book-bg: #F3E6D3; --book-fg: #C90042; --book-bd: #F3E6D3;      /* pink on almond 4.79 */
+  --price: #F3E6D3;                                                /* pink fails on clay, so prices read in almond here */
+  --field-bg: #F3E6D3; --field-fg: #2A1A12; --field-bd: #F3E6D3; --field-ph: #5E4032;
+  --chip-on-bg: #F3E6D3; --chip-on-fg: #2A1A12;
+  --tint: rgba(67, 44, 30, .22);
+}
+[data-style="signature"] .s-ground2,
+:root:not([data-style]) .s-ground2 {
+  --bg: var(--ground2); --fg: var(--ink-on-ground2); --fg-soft: var(--soft-on-ground2);
+  --rule: rgba(243, 230, 211, .28);
+  --book-bg: #C90042; --book-fg: #FFD9E4; --book-bd: #C90042;
+  --price: #FF9DB9;                                                /* 7.0 on espresso */
+  --field-bg: #F3E6D3; --field-fg: #2A1A12; --field-bd: #F3E6D3; --field-ph: #5E4032;
+  --chip-on-bg: #F3E6D3; --chip-on-fg: #2A1A12;
+  --tint: rgba(243, 230, 211, .08);
+}
+[data-style="signature"] .s-paper,
+:root:not([data-style]) .s-paper {
+  --bg: var(--paper); --fg: var(--ink-on-paper); --fg-soft: var(--soft-on-paper);
+  --rule: rgba(42, 26, 18, .24);
+  --book-bg: #C90042; --book-fg: #FFD9E4; --book-bd: #C90042;
+  --price: #C90042;                                                /* 4.79 on almond */
+  --field-bg: #FFFAF2; --field-fg: #2A1A12; --field-bd: #8C6A56; --field-ph: #6B4A3A;
+  --chip-on-bg: #2A1A12; --chip-on-fg: #F3E6D3;
+  --tint: rgba(255, 252, 246, .7);                                  /* lighter than almond, so pink prices keep 4.5 on it */
+}
+
+/* --------------------------------------------------------------------------
+   SOFT GLAM: bare skin and daylight. Quiet, airy, close-up.
+   -------------------------------------------------------------------------- */
+[data-style="softglam"] {
+  --ground: #F7EEEA;
+  --ground2: #EBD8D0;
+  --paper: #FFFFFF;
+  --ink-on-ground: #2B1D17;      /* 14.2 */
+  --ink-on-ground2: #2B1D17;     /* 11.8 */
+  --ink-on-paper: #2B1D17;
+  --soft-on-ground: #6E5850;     /* 5.8 */
+  --soft-on-ground2: #5F4A42;    /* 6.0 */
+  --soft-on-paper: #6E5850;      /* 6.6 */
+  --accent: #8E3B52;             /* berry */
+  --on-accent: #FFFFFF;          /* 7.25 */
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', serif;
+  --font-text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display-weight: 400;
+  --display-style: normal;
+  --display-case: none;
+  --display-track: -0.015em;
+  --display-lead: 1.06;
+  --h2-style: normal;
+  --h2-size: clamp(2rem, 4.2vw, 3.5rem);
+  --h3-size: clamp(1.3rem, 2vw, 1.6rem);
+  --text-size: 1.0625rem;
+
+  --r-photo: 0px;
+  --r-btn: 999px;
+  --r-panel: 0px;
+  --r-chip: 999px;
+  --rule-w: 1px;
+  --btn-case: none;
+  --btn-track: 0;
+  --btn-weight: 500;
+}
+[data-style="softglam"] .s-ground {
+  --bg: var(--ground); --fg: var(--ink-on-ground); --fg-soft: var(--soft-on-ground);
+  --rule: rgba(43, 29, 23, .2);
+  --book-bg: #8E3B52; --book-fg: #FFFFFF; --book-bd: #8E3B52;
+  --price: #8E3B52;                                                /* 6.3 */
+  --field-bg: #FFFFFF; --field-fg: #2B1D17; --field-bd: #9A8279; --field-ph: #6E5850;
+  --chip-on-bg: #2B1D17; --chip-on-fg: #F7EEEA;
+  --tint: rgba(142, 59, 82, .06);
+}
+[data-style="softglam"] .s-ground2 {
+  --bg: var(--ground2); --fg: var(--ink-on-ground2); --fg-soft: var(--soft-on-ground2);
+  --rule: rgba(43, 29, 23, .22);
+  --book-bg: #8E3B52; --book-fg: #FFFFFF; --book-bd: #8E3B52;
+  --price: #7E3148;                                                /* 6.3 on blush */
+  --field-bg: #FFFFFF; --field-fg: #2B1D17; --field-bd: #8A726A; --field-ph: #6E5850;
+  --chip-on-bg: #2B1D17; --chip-on-fg: #F7EEEA;
+  --tint: rgba(255, 255, 255, .45);
+}
+[data-style="softglam"] .s-paper {
+  --bg: var(--paper); --fg: var(--ink-on-paper); --fg-soft: var(--soft-on-paper);
+  --rule: rgba(43, 29, 23, .2);
+  --book-bg: #8E3B52; --book-fg: #FFFFFF; --book-bd: #8E3B52;
+  --price: #8E3B52;                                                /* 7.25 */
+  --field-bg: #FFFFFF; --field-fg: #2B1D17; --field-bd: #9A8279; --field-ph: #6E5850;
+  --chip-on-bg: #2B1D17; --chip-on-fg: #FFFFFF;
+  --tint: rgba(142, 59, 82, .06);
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL: a fashion poster after dark, from the bottle-green curtain in look 13.
+   -------------------------------------------------------------------------- */
+[data-style="editorial"] {
+  --ground: #1E2A27;
+  --ground2: #141C1A;
+  --paper: #27352F;
+  --ink-on-ground: #F7E2BC;      /* 11.7 */
+  --ink-on-ground2: #F7E2BC;     /* 13.7 */
+  --ink-on-paper: #F7E2BC;       /* 10.1 */
+  --soft-on-ground: #C4BDA2;     /* 7.9 */
+  --soft-on-ground2: #C4BDA2;
+  --soft-on-paper: #C4BDA2;      /* 6.8 */
+  --accent: #E0A458;             /* brass */
+  --on-accent: #141C1A;          /* 7.95 */
+
+  --font-display: 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+  --font-text: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display-weight: 400;
+  --display-style: normal;
+  --display-case: uppercase;
+  --display-track: 0.005em;
+  --display-lead: .95;
+  --h2-style: normal;
+  --h2-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  --h3-size: clamp(1.4rem, 2.4vw, 2rem);
+  --text-size: 1.0625rem;
+
+  --r-photo: 0px;
+  --r-btn: 0px;
+  --r-panel: 0px;
+  --r-chip: 0px;
+  --rule-w: 3px;
+  --btn-case: uppercase;
+  --btn-track: .06em;
+  --btn-weight: 600;
+}
+[data-style="editorial"] .s-ground {
+  --bg: var(--ground); --fg: var(--ink-on-ground); --fg-soft: var(--soft-on-ground);
+  --rule: #F7E2BC;
+  --book-bg: #E0A458; --book-fg: #141C1A; --book-bd: #E0A458;
+  --price: #E0A458;                                                /* 6.8 */
+  --field-bg: #141C1A; --field-fg: #F7E2BC; --field-bd: #C4BDA2; --field-ph: #C4BDA2;
+  --chip-on-bg: #F7E2BC; --chip-on-fg: #141C1A;
+  --tint: rgba(247, 226, 188, .06);
+}
+[data-style="editorial"] .s-ground2 {
+  --bg: var(--ground2); --fg: var(--ink-on-ground2); --fg-soft: var(--soft-on-ground2);
+  --rule: #F7E2BC;
+  --book-bg: #E0A458; --book-fg: #141C1A; --book-bd: #E0A458;
+  --price: #E0A458;                                                /* 7.95 */
+  --field-bg: #1E2A27; --field-fg: #F7E2BC; --field-bd: #C4BDA2; --field-ph: #C4BDA2;
+  --chip-on-bg: #F7E2BC; --chip-on-fg: #141C1A;
+  --tint: rgba(247, 226, 188, .06);
+}
+[data-style="editorial"] .s-paper {
+  --bg: var(--paper); --fg: var(--ink-on-paper); --fg-soft: var(--soft-on-paper);
+  --rule: #F7E2BC;
+  --book-bg: #E0A458; --book-fg: #141C1A; --book-bd: #E0A458;
+  --price: #E0A458;                                                /* 5.9 */
+  --field-bg: #141C1A; --field-fg: #F7E2BC; --field-bd: #C4BDA2; --field-ph: #C4BDA2;
+  --chip-on-bg: #F7E2BC; --chip-on-fg: #141C1A;
+  --tint: rgba(20, 28, 26, .45);
+}
+
+/* Every surface paints itself and sets its own text colour. */
+.s-ground, .s-ground2, .s-paper { background-color: var(--bg); color: var(--fg); }

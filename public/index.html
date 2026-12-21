@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-world data-glam>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muses by Muz: Houston makeup artist, soft glam and bridal</title>
+<meta name="description" content="Muznah is a Houston makeup artist. Book soft glam, hair and bridal online, get a quote for a wedding or a group, or learn from her.">
+<meta name="theme-color" content="#e9cfc4">
+<script>(function(){var q=location.search;if(/[?&](inquire|portal)=/.test(q)||/[?&](inquire|portal)(&|$)/.test(q)){location.replace("/app.html"+q);}})();</script>
+<script>(function(){var d=document.documentElement;d.className+=' n-js';try{if(localStorage.getItem('muses.guidebar')==='0'||localStorage.getItem('muses.guide')==='1')d.className+=' no-bar'}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23e9cfc4'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='600' text-anchor='middle' fill='%232e1c14'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="next/next.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- fetched and compiled while the page is still arriving, so the lipstick is ready sooner -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+<link rel="modulepreload" href="next/stage.js">
+<!-- three.js is made ready as part of loading the page, before anything moves; the lipstick itself is built afterwards, in small slices -->
+<script type="module">import 'three';</script>
+</head>
+<body>
+<a class="w-skip" href="#services">Skip to what I do</a>
+
+<!-- the free guide, offered once at the very top. Closing it is remembered. -->
+<aside class="guidebar" aria-label="Free guide">
+  <p><b>Free soft glam guide (PDF).</b> <span>One email with the guide, then my occasional notes.</span></p>
+  <button type="button" class="lk" data-signup>Get the guide</button>
+  <button type="button" class="guidebar-x" data-guidebar-x aria-label="Close this offer">&times;</button>
+</aside>
+
+<header class="top" data-top>
+  <a class="mark" href="#top" aria-label="Muses by Muz, back to the top"><b>m.</b><span>muses by muz</span></a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="#services">What I do</a>
+    <a href="#weddings">Bridal</a>
+    <a href="#learn">Learn</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="top-acts">
+    <button type="button" class="b b--quiet b--sm" data-quote>Get a quote</button>
+    <button type="button" class="b b--sm" data-book>Book a slot</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. The hero: a lipstick draws one thick stroke across the page and her name is cut out of it. Then her headline and the three
+       things to do. The stroke and the letters are a 2D canvas (.ink); only the lipstick is WebGL (#stage). Nothing is tied to the scroll.
+       The name is set in Outfit, clean and modern (her answer). Its letters are never shown before the lipstick has painted them:
+       the h1 is there for screen readers and for measuring, and is not visible. -->
+  <section class="hero" id="top">
+    <canvas class="ink" data-ink aria-hidden="true"></canvas>
+    <h1 class="title" data-title><span>Muses</span> <span>by Muz</span></h1>
+    <div class="rest" data-rest aria-hidden="true"></div>
+    <!-- her headline (Part 3, Q2). The old one, also ticked on row 212, for a one-line swap: <p class="lede">I do makeup that still looks like you.</p> -->
+    <p class="lede"><b class="lede-h">Makeup that photographs beautifully and still feels like you.</b> Soft glam, bridal and hair in Houston, at my studio or at yours.</p>
+    <div class="hero-acts">
+      <button type="button" class="b b--lg" data-book>Book a slot</button>
+      <button type="button" class="b b--line b--lg" data-quote>Get a quote</button>
+      <button type="button" class="lk" data-signup>Get my free soft glam guide</button>
+    </div>
+    <div class="stage-still" data-still aria-hidden="true"></div>
+    <canvas id="stage" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- 2. Everything else, as one board of tiles. Each is a door to something. -->
+  <section class="bento" aria-label="More from Muznah">
+
+    <article class="t t-do" id="services" aria-labelledby="do-h">
+      <div class="do-head"><h2 class="h3" id="do-h">What I do</h2><p>Pick one to see how long it takes and where prices start. Booking sends me a request. A 50% retainer is required to confirm it, paid after we talk, by Zelle or cash.</p></div>
+      <div class="strip" data-strip>
+        <div class="svc is-on" data-svc="soft-glam" data-ids="soft-glam">
+          <button type="button" class="svc-tab" aria-expanded="true" aria-controls="svc-soft"><span class="svc-name">Soft glam</span><span class="svc-from" data-from></span></button>
+          <div class="svc-media"><video muted loop playsinline preload="none" poster="next/media/work-close.jpg" style="--pos:50% 50%" aria-label="Muznah blending shadow at the corner of a model's eye"><source src="next/media/work-close.mp4" type="video/mp4"></video></div>
+          <div class="svc-card" id="svc-soft">
+            <div class="svc-what"><h3 class="h3">Soft glam</h3><p>My signature. Skin that looks like skin, a soft eye, and a finish that lasts through photos.</p></div>
+            <div class="svc-do"><p class="svc-meta"><span data-mins>75 minutes</span><b data-from>from $200</b></p><button type="button" class="b" data-book="soft-glam">Book soft glam</button><button type="button" class="lk" data-quote="soft-glam">Get a quote</button></div>
+          </div>
+        </div>
+        <div class="svc" data-svc="events" data-ids="event-glam prom">
+          <button type="button" class="svc-tab" aria-expanded="false" aria-controls="svc-events"><span class="svc-name">Events and prom</span><span class="svc-from" data-from></span></button>
+          <div class="svc-media"><img src="next/media/events.jpg" width="900" height="1350" loading="lazy" decoding="async" style="--pos:50% 28%" alt="A client with glowing, sculpted skin and a slick back bun"></div>
+          <div class="svc-card" id="svc-events">
+            <div class="svc-what"><h3 class="h3">Events and prom</h3><p>A little more of everything, for galas, shoots, prom and big nights.</p></div>
+            <div class="svc-do"><p class="svc-meta"><span data-mins>75 minutes</span><b data-from>from $250</b></p><button type="button" class="b" data-book="event-glam">Book event glam</button><button type="button" class="lk" data-quote="event-glam">Get a quote</button></div>
+          </div>
+        </div>
+        <div class="svc" data-svc="hair" data-ids="hollywood-curls bouncy-blowout slick-back-bun">
+          <button type="button" class="svc-tab" aria-expanded="false" aria-controls="svc-hair"><span class="svc-name">Hair</span><span class="svc-from" data-from></span></button>
+          <div class="svc-media"><img src="next/media/hair.jpg" width="900" height="1600" loading="lazy" decoding="async" style="--pos:50% 40%" alt="A client with brushed-out Hollywood curls in evening light"></div>
+          <div class="svc-card" id="svc-hair">
+            <div class="svc-what"><h3 class="h3">Hair</h3><p>Hollywood curls, a bouncy blowout or a slick back bun.</p></div>
+            <div class="svc-do"><p class="svc-meta"><span data-mins>from 40 minutes</span><b data-from>from $75</b></p><button type="button" class="b" data-book="hollywood-curls">Book hair</button><button type="button" class="lk" data-quote="hollywood-curls">Get a quote</button></div>
+          </div>
+        </div>
+        <div class="svc" data-svc="bridal" data-ids="bridal-trial">
+          <button type="button" class="svc-tab" aria-expanded="false" aria-controls="svc-bridal"><span class="svc-name">Bridal</span><span class="svc-from" data-from></span></button>
+          <div class="svc-media"><img src="next/media/bridal.jpg" width="900" height="1350" loading="lazy" decoding="async" style="--pos:38% 24%" alt="A bride in an ivory dupatta, smiling over her shoulder"></div>
+          <div class="svc-card" id="svc-bridal">
+            <div class="svc-what"><h3 class="h3">Bridal</h3><p>Your wedding day, a trial run, your party and your family, all in one place. Start with a free 15-minute call or see your estimate.</p></div>
+            <div class="svc-do"><p class="svc-meta"><span>Wedding day, trial and party</span><b data-from>from $300</b></p><a class="b" href="#weddings">Plan my bridal</a></div>
+          </div>
+        </div>
+        <div class="svc" data-svc="lessons" data-ids="lesson">
+          <button type="button" class="svc-tab" aria-expanded="false" aria-controls="svc-lessons"><span class="svc-name">Lessons</span><span class="svc-from" data-from></span></button>
+          <div class="svc-media"><img src="next/media/lessons.jpg" width="1728" height="2160" loading="lazy" decoding="async" style="--pos:50% 30%" alt="Muznah holding a brush to her cheek"></div>
+          <div class="svc-card" id="svc-lessons">
+            <div class="svc-what"><h3 class="h3">Lessons</h3><p>Your face, your products, my method. You leave with a routine you can repeat.</p></div>
+            <div class="svc-do"><p class="svc-meta"><span data-mins>2 hours</span><b data-from>from $250</b></p><button type="button" class="b" data-book="lesson">Book a lesson</button><button type="button" class="lk" data-quote="lesson">Get a quote</button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- weddings and groups: an open palette seen from above. Each pan is one way to book her for a wedding; the mirror in its lid holds a bride. Pans are made in next.js from her wedding rates in content.js. -->
+    <article class="t t-wed" id="weddings" aria-labelledby="wed-h">
+      <div class="wed-head"><h2 class="h3" id="wed-h">Bridal and groups</h2><p>Everything bridal in one place. Each pan is one way to book me. Press one.</p></div>
+      <div class="pal">
+        <figure class="pal-mirror"><img src="next/media/weddings.jpg" width="1100" height="1650" loading="lazy" decoding="async" alt="A bride in a bright pink dupatta with gold embroidery, laughing"></figure>
+        <div class="pal-pans" role="radiogroup" aria-labelledby="wed-h" data-pal></div>
+      </div>
+      <div class="wed-info" aria-live="polite"><p class="wed-top"><b data-wed-name></b><span data-wed-price></span></p><p class="wed-line" data-wed-line></p></div>
+      <div class="acts"><button type="button" class="b" data-wed-quote>Get a group quote</button><button type="button" class="lk" data-book="bridal-call">Not sure yet? Free 15-minute call</button></div>
+      <p class="wed-ret">A 50% retainer is required to confirm any booking. It comes off your total and is paid by Zelle or cash after we talk.</p>
+    </article>
+
+    <article class="t t-class t--photo" id="learn" aria-labelledby="class-h">
+      <video class="t-bg" muted loop playsinline preload="none" poster="next/media/work-wide.jpg" aria-label="Muznah brushing powder onto a seated model at her masterclass, then stepping back to check her work" data-clip><source src="next/media/work-wide.mp4" type="video/mp4"></video>
+      <button type="button" class="clip-toggle" data-clip-toggle aria-label="Pause the video"><i aria-hidden="true"></i></button>
+      <div class="t-label">
+        <h2 class="h3" id="class-h">Learn from me</h2>
+        <p>One-on-one makeup lessons, two hours on your own face, group classes for two to four people, and hair lessons too.<span data-group-special></span> Above: my masterclass, October 17, 2026, in Houston.</p>
+        <div class="acts"><button type="button" class="b" data-book="lesson">Book a lesson</button><button type="button" class="lk" data-book="group-class">Group class, 2 to 4 people</button><a class="lk" href="learn.html">Everything I teach</a></div>
+      </div>
+    </article>
+
+    <article class="t t-guides t--case" aria-labelledby="guides-h">
+      <div class="guides-head"><h2 class="h3" id="guides-h">Guides to keep</h2><p>Start with the free one, then Soft Glam 101 when you want the whole routine.</p></div>
+      <ul class="guides" data-guides>
+        <li class="is-free"><button type="button" class="cv cv--free" data-signup aria-label="Free soft glam guide (PDF): start here" data-concept="Stand-in cover. The real PDF and its cover are Muznah's to supply"><span class="gcover-mark">m.</span><span class="gcover-sw" data-cover-sw></span><span class="gcover-title">soft glam</span></button><span class="cv-flag">Start here, free</span></li>
+        <li><button type="button" class="cv" aria-expanded="false" aria-label="Soft Glam 101: show the price"><img src="next/media/cover-soft-glam-101.jpg" width="520" height="650" loading="lazy" decoding="async" alt="Cover of Soft Glam 101"></button>
+          <div class="cv-foot"><b>Soft Glam 101</b><span class="cv-buy"><button type="button" class="b b--sm" data-buy="soft-glam-101">Buy for <span data-price="soft-glam-101">$25</span></button><a class="lk" href="product-soft-glam-101.html">See inside</a></span></div></li>
+      </ul>
+    </article>
+
+    <article class="t t-muz" id="about" aria-labelledby="muz-h">
+      <div class="muz-text">
+        <h2 class="h2" id="muz-h">Hey, I’m Muznah.</h2>
+        <p class="lede">Soft glam is my thing: makeup that makes you look like your most authentic self. Very skin-like makeup!</p>
+        <p class="muz-value">I don’t believe in copying other artists’ work.</p>
+        <p class="facts">Since <b>2023</b>, <b>200</b> clients in my chair and <b>5.9M</b> video views.</p>
+        <blockquote class="muz-review"><p>“My makeup looked flawless. I got so many compliments, and it lasted throughout my shoot.” <cite>Rav, photoshoot</cite></p></blockquote>
+      </div>
+      <figure class="muz-photo"><img src="next/media/muznah-brushes.jpg" width="1500" height="1126" loading="lazy" decoding="async" alt="Muznah in a brown blazer, lying on the floor beside her brushes and a palette"></figure>
+    </article>
+
+    <button type="button" class="t t-book" data-book><span class="t-book-big">Book a slot</span><span class="t-book-sub">Pick a day and a time. Leave my chair satisfied, gorgeous and excited.</span></button>
+  </section>
+</main>
+
+<!-- one slim band: her mark, where she is, where to follow her, and the way to book; her rules and answers fold away above it -->
+<section class="good" id="policies" aria-label="Good to know">
+  <details class="w-fold"><summary>Good to know: retainers, paying, travel</summary><div data-render="policies"></div></details>
+  <details class="w-fold"><summary>Questions people ask me</summary><div data-render="faq"></div></details>
+</section>
+<footer class="foot">
+  <p class="foot-id"><a class="mark" href="#top" aria-label="Muses by Muz, back to the top"><b>m.</b></a><span>Houston</span><a href="learn.html">Learn from me</a></p>
+  <p class="foot-social"><a data-social="instagram" href="https://instagram.com/makeupbymuznah" rel="noopener">Instagram</a><a data-social="tiktok" href="https://tiktok.com/@makeupbymuznah" rel="noopener">TikTok</a><span data-handle>@makeupbymuznah</span></p>
+  <button type="button" class="b b--sm" data-book>Book a slot</button>
+</footer>
+
+<!-- Review tool: the switch that outlines what is still a placeholder. Remove before going live. -->
+<div class="w-colors colors" role="group" aria-label="Review tool">
+</div>
+
+<script src="data/content.js"></script>
+<script src="/config.js"></script>
+<script src="js/app.js"></script>
+<script src="next/next.js"></script>
+</body>
+</html>
