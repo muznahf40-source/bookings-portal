@@ -430,7 +430,7 @@
     var totals = q.total === 0 ? '<div class="sum-total"><span>Total</span><strong class="price">Free</strong></div>' :
       '<div class="sum-total"><span>Total</span><strong class="price">' + money(q.total) + '</strong></div>' +
       '<p class="sum-ret">' + (svc.retainer === '50%' ? '50% retainer required: ' : 'Retainer ') + '<strong>' + money(q.retainer) + '</strong> after we talk, balance <strong>' + money(q.balance) + '</strong> on the day. ' + esc(M.brand.payment || '') + '</p>';
-    return '<div class="sum-photo ph"><img src="' + PHOTOS + esc(svc.photo) + '" alt=""></div>' +
+    return ''  +
       '<p class="sum-title">Your slot</p><dl class="sum-list">' + rows + extras + '</dl>' + totals;
   }
 
@@ -583,7 +583,7 @@
   }
   function stepDoneHtml() {
     var svc = service(B.serviceId), dq = quote(B);
-    return '<div class="done"><div class="done-photo ph"><img src="' + PHOTOS + esc(svc.photo) + '" alt=""></div><p class="done-when">' + esc(svc.name) + '<br>' + esc(longDate(B.date)) + ' at ' + time12(B.time) + '</p>' +
+    return '<div class="done"><p class="done-when">' + esc(svc.name) + '<br>' + esc(longDate(B.date)) + ' at ' + time12(B.time) + '</p>' +
       '<p>Your request is with me. I will call you at ' + esc(B.phone) + ' to talk it through and confirm. ' + (svc.remote ? 'The call link comes with my confirmation.' : B.where === 'onsite' ? 'My arrival time comes with my confirmation.' : 'The studio is in the Medical Center.') + '</p>' +
       (dq.total && svc.retainer === '50%' ? '<p>A 50% retainer (' + money(dq.retainer) + ') confirms your booking. ' + esc(M.brand.payment || '') + '</p>' : '') +
       '<div class="done-actions"><button type="button" class="btn btn-ink" data-ics data-fk="ics">Add to calendar</button>' +
