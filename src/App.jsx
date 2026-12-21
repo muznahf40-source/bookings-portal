@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Check, Mail, MessageCircle, Plus, Trash2, Pencil, Sparkles, Copy, CheckCircle2, LogOut, CalendarPlus, Tag, Image as ImageIcon, Link2, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Home, Instagram, FileDown, Ticket } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { jsPDF } from 'jspdf';
+import PhotoEditor from './PhotoEditor';
 
 const STYLE = `
 .mbt-app {
@@ -2084,6 +2085,9 @@ function AdminView({ onSignOut }) {
           </div>
         ) : tab === 'website' ? (
           <div>
+            <div className="mbt-form-title" style={{ marginBottom: 10 }}>Photos on your website (framing, zoom, swap)</div>
+            <PhotoEditor />
+            <div style={{ height: 28 }} />
             <div className="mbt-form-title" style={{ marginBottom: 10 }}>Masterclass Promo (banner on your homepage, under "Book Now")</div>
             <div className="mbt-form">
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, cursor: 'pointer' }}>

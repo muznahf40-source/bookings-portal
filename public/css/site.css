@@ -81,7 +81,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: var
 
 /* ---------- photo frame ---------- */
 .ph { overflow: hidden; border-radius: var(--r-photo); background: var(--tint); }
-.ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
 
 /* ==========================================================================
    CHROME
