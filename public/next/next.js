@@ -433,11 +433,11 @@
     var log = (Muses.submit && Muses.submit.log) || [], last = log[log.length - 1], email = last && last.payload && (last.payload.email || (last.payload.contact || {}).email) || '';
     var box = doc.createElement('div'); box.className = 'guide-offer';
     box.innerHTML = '<b>While you are here: my free soft glam guide (PDF)</b><p>The handful of steps I teach everyone first.</p>' +
-      (email ? '<button type="button" class="b b--sm" data-offer-send>Send it to ' + email.replace(/[&<>"]/g, '') + '</button>' : '<button type="button" class="b b--sm" data-signup>Get the guide</button>') +
-      '<p class="fine">One email with the guide, then my occasional notes. Unsubscribe any time.</p>';
+      (email ? '<button type="button" class="b b--sm" data-offer-send>Get the guide with ' + email.replace(/[&<>"]/g, '') + '</button>' : '<button type="button" class="b b--sm" data-signup>Get the guide</button>') +
+      '<p class="fine">Instant download, free. I may send occasional notes. Unsubscribe any time.</p>';
     done.appendChild(box);
     var send = $('[data-offer-send]', box);
-    if (send) send.addEventListener('click', function () { box._sent = true; Muses.submit('newsletter', { email: email, name: (last.payload.name || (last.payload.contact || {}).name || ''), sort: 'book' }).then(function () { box.innerHTML = '<b>Your guide is on its way.</b><p>Check your inbox in a few minutes.</p>'; gotGuide(); }); });
+    if (send) send.addEventListener('click', function () { box._sent = true; Muses.submit('newsletter', { email: email, name: (last.payload.name || (last.payload.contact || {}).name || ''), sort: 'book' }).then(function () { box.innerHTML = '<b>Here is your guide.</b>' + (((window.MUSES||{}).brand||{}).guideUrl ? '<p><a class="b b--sm" href="' + window.MUSES.brand.guideUrl + '" download target="_blank" rel="noopener">Download the guide (PDF)</a></p>' : ''); gotGuide(); }); });
   }
   if (window.MutationObserver) new MutationObserver(function () {
     $$('dialog[open]').forEach(function (dlg) {

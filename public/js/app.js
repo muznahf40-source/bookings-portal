@@ -769,7 +769,7 @@
       '<div class="signup-row"><div class="field"><label for="' + id + 'n">First name</label><input id="' + id + 'n" name="name" type="text" autocomplete="given-name" placeholder="First name"></div>' +
       '<div class="field"><label for="' + id + 'e">Email</label><input id="' + id + 'e" name="email" type="email" autocomplete="email" placeholder="Email address" required><p class="field-err" id="' + id + 'x" hidden>Enter an email like name@example.com.</p></div>' +
       '<button type="submit" class="btn btn-ink">Send me the guide</button></div>' +
-      '<p class="signup-fine"' + concept('Draft wording. Match it to what your email tool actually sends') + '>One email with the guide, then my occasional notes. Unsubscribe any time.</p></form>' +
+      '<p class="signup-fine"' + concept('Draft wording. Match it to what your email tool actually sends') + '>Instant download, free. I may send occasional notes. Unsubscribe any time.</p></form>' +
       '<div class="signup-done" hidden tabindex="-1"></div>';
     var form = $('form', mount), done = $('.signup-done', mount);
     form.addEventListener('submit', function (e) {
@@ -784,7 +784,7 @@
           learn: '<a class="btn btn-ghost" href="product-soft-glam-101.html">See Soft Glam 101, ' + money((product('soft-glam-101') || {}).price) + '</a>',
           artist: '<a class="btn btn-ghost" href="learn.html">See what I teach artists</a>' }[sort];
         var gu = M.brand && M.brand.guideUrl ? '<a class="btn btn-ink" href="' + esc(M.brand.guideUrl) + '" download target="_blank" rel="noopener">Download the guide (PDF)</a>' : '';
-        done.innerHTML = gu + '<p class="signup-done-h">' + (gu ? 'Here is your guide.' : 'Thank you. Your guide is on its way.') + '</p><p' + concept('Newsletter hook: connect your email tool so the guide is actually sent') + '>Check your inbox in a few minutes. While you are here:</p>' + next;
+        done.innerHTML = gu + '<p class="signup-done-h">' + (gu ? 'Here is your guide.' : 'Thank you.') + '</p><p' + concept('Newsletter hook: connect your email tool so the guide is actually sent') + '>Save it to your phone so it is there when you get ready. While you are here:</p>' + next;
         form.hidden = true; done.hidden = false; done.focus();
       });
     });
@@ -795,7 +795,7 @@
       '<figure class="split-photo"><img src="assets/photos/web/solo-brush-cheek.jpg" alt="Muznah holding a brush to her cheek" width="900" height="1125"><figcaption>Soft glam, skin first.</figcaption></figure>' +
       '<div class="split-body">' +
       '<p class="split-eyebrow">Muses by Muz &middot; The free guide</p><h2 class="panel-title" tabindex="-1">Get the free soft glam guide</h2>' +
-      '<p class="panel-lede">The handful of steps I teach everyone first: skin, base, eyes and a finish that lasts through photos. One email with the guide, then my occasional notes.</p>' +
+      '<p class="panel-lede">The handful of steps I teach everyone first: skin, base and a finish that lasts through photos. Free, and it downloads right away.</p>' +
       '<div class="signup-mount"></div></div></div>';
     buildSignup($('.signup-mount', d), 'guide');
     showDialog(d, opts && opts.opener);

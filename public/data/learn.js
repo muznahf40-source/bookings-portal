@@ -18,7 +18,7 @@ window.MUSES_LEARN = {
 
   // One plain sentence per rung: what it is.
   rungs: {
-    signup: 'The handful of steps I teach everyone first, sent to your inbox with the right next step for you.',
+    signup: 'The handful of steps I teach everyone first, free to download right away.',
     'soft-glam-101': 'My soft glam routine in 12 steps, with a save and a splurge for each one. Start here if you are doing your own face.',
     lesson: 'Two hours on your own face with your own products. You leave with a routine you can repeat.',
     'pro-training': 'Three hours, one on one, for working and aspiring artists: technique and client flow. No kit is included; bring your own.'
