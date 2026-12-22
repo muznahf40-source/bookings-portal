@@ -31,7 +31,7 @@ window.MUSES = {
     studioNote: 'My studio is in the Medical Center, Houston.',
     retainerNote: 'A 50% retainer is required to confirm every booking. It comes off your total.',
     payment: 'I take Zelle, after we have talked.',
-    guideUrl: '',     // the free guide: put the PDF in public/guides/ and set this to '/guides/soft-glam-guide.pdf'; the sign-up then shows a download button straight away
+    guideUrl: '/guides/soft-glam-guide.pdf',     // the free guide: put the PDF in public/guides/ and set this to '/guides/soft-glam-guide.pdf'; the sign-up then shows a download button straight away
     // Her words (A9, A5, A12), spelling cleaned only.
     value: 'I don’t believe in copying other artists’ work.',
     knownFor: 'Makeup that makes you look like your most authentic self. Very skin-like makeup!',

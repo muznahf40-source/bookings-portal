@@ -223,3 +223,4 @@ html[data-glam] #dlg-signup .panel-split .dlg-x { z-index: 4; background: #fbfaf
 /* the estimator: at four people the plus buttons rest */
 .stepper button:disabled { opacity: .3; cursor: not-allowed; }
 .est-cap { color: var(--m-ink); font-weight: 500; }
+
