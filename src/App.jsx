@@ -2800,9 +2800,8 @@ function HomePage() {
 export default function App() {
   const params = new URLSearchParams(window.location.search);
   const isInquiryPage = params.get('inquire') === '1';
-  const isPortalPage = params.get('portal') === '1';
   if (isInquiryPage) return <InquiryForm />;
-  if (!isPortalPage) return <HomePage />;
+  // This page is only the sign-in and the portal. The public website lives at the main address.
 
   const [session, setSession] = useState(undefined); // undefined = checking, null = signed out
   const [isAdmin, setIsAdmin] = useState(null); // null = checking
