@@ -123,9 +123,13 @@
     var mail = (payload.client && payload.client.email) || payload.email || '';
     var phone = (payload.client && payload.client.phone) || payload.phone || '';
 
-    // 1. Save booking requests and wedding inquiries in the portal's Inquiries tab.
-    if ((hookName === 'booking' || hookName === 'weddingInquiry') && C.supabaseUrl && C.supabaseKey) {
-      var row = hookName === 'booking' ? {
+    // 1. Save every request (bookings, wedding inquiries, date holds, guide sign-ups, purchase interest) so it shows in the portal and the Studio app.
+    if (C.supabaseUrl && C.supabaseKey) {
+      var otherTypes = { dateHold: 'Date hold request (website)', newsletter: 'Guide sign-up (website)', checkout: 'Purchase interest (website)' };
+      var row = (hookName !== 'booking' && hookName !== 'weddingInquiry') ? {
+        name: who || mail || 'Website visitor', email: mail, phone: phone || null, event_type: otherTypes[hookName] || ('Website message (' + hookName + ')'),
+        preferred_date: payload.date || null, service: payload.serviceName || null, message: summary()
+      } : hookName === 'booking' ? {
         name: who, email: mail, phone: phone, event_type: 'Booking request (website)',
         preferred_date: payload.date || null, ready_by_time: payload.time || null,
         glam_location: payload.where === 'onsite' ? 'Muznah comes to me' : payload.where === 'remote' ? 'Remote (call)' : 'My studio',

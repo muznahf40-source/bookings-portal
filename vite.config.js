@@ -23,5 +23,5 @@ function writeConfig(mode) {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), writeConfig(mode)],
-  build: { rollupOptions: { input: { app: resolve(__dirname, 'app.html') } } },
+  build: { rollupOptions: { input: { app: resolve(__dirname, 'app.html'), studio: resolve(__dirname, 'studio/index.html') } } },
 }));
